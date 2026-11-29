@@ -54,4 +54,4 @@
 
 - Mengapa token harus disimpan di flutter_secure_storage, bukan SharedPreferences?
 
-  SharedPreferences menyimpan data dalam file XML plain text yang bisa dibaca siapa saja dengan akses root atau backup. flutter_secure_storage menggunakan Android Keystore untuk mengenkripsi data.
+  SharedPreferences menyimpan data dalam file XML plain text yang bisa dibaca siapa saja dengan akses root atau backup. flutter_secure_storage menggunakan Android Keystore untuk mengenkripsi data./thi
