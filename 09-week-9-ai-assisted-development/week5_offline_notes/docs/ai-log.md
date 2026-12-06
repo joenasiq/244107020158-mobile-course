@@ -548,6 +548,15 @@ rg "import 'package:flutter|import 'package:dio|import 'package:sqflite|import '
 **Kesimpulan**: Arsitektur Clean Architecture minggu 7 **tetap terjaga** setelah penambahan fitur pencarian.
 
 
+### 8.1. Checklist kedua (duplikat — artefak penyuntingan)
+
+> Tabel ini adalah salinan checklist §8 dengan angka yang **berbeda**
+> (`+24/24` vs `+27` di §8) dan tanpa judul bagian, sehingga sebelumnya
+> terbaca seperti bagian baru. Dibiarkan apa adanya sebagai jejak penyuntingan;
+> angka yang berlaku adalah yang di Addendum di bawah. Nomornya sengaja tidak
+> dipakai `7` karena dokumen asli melompati §7 (tidak ada bagian bernomor 7
+> antara §6 dan §8) — melompati nomor itu sendiri sudah dicatat di Addendum.
+
 | Kriteria | Status | Bukti |
 |----------|--------|-------|
 | Prompt 5 slot + konteks | ✅ | §1 |
@@ -561,3 +570,159 @@ rg "import 'package:flutter|import 'package:dio|import 'package:sqflite|import '
 | 1 temuan AI benar (terima) | ✅ | §6.3 (#2, #3) |
 | 1 temuan AI ditolak beralasan | ✅ | §6.3 (#1) |
 | Dokumentasi lengkap | ✅ | File ini |
+
+---
+
+## 9. Addendum — Audit 6 Desember 2026
+
+Bagian ini **menambah**, bukan menyunting §1–§8. Log minggu 9 adalah rekaman
+proses: angka dan keluhan yang ditulis pada 23–25 November dibiarkan apa adanya
+supaya terlihat apa yang sebenarnya dipercaya saat itu, lalu dikoreksi di sini
+dengan bukti yang bisa dijalankan ulang.
+
+### A.1 Tiga angka test yang saling bertentangan di satu dokumen
+
+| Lokasi | Klaim | Status |
+|---|---|---|
+| §5.3 | `+24: All tests passed! (22 lama + 2 baru)` | benar **pada saat itu** (baru 2 test `search_test.dart`) |
+| §8 | `+27: All tests passed! (22 lama + 5 baru)` | salah hitung — `screenshot_test.dart` punya **12** test, bukan 9; 3 test pencarian tidak ikut |
+| §8.1 (tabel duplikat) | `+24/24` | basi — salinan §5.3 yang lupa diperbarui |
+
+Baseline **"22 lama" terverifikasi benar**: `format_test` 3 + `get_notes_test` 2
++ `note_test` 5 + `sync_test` 3 + `screenshot_test` 9 (sebelum 3 test pencarian)
+= 22. Dihitung dari isi file di `HEAD`, bukan dari klaim README.
+
+**Keadaan sekarang: `+35`.** Rinciannya:
+
+| Suite | Test | Asal |
+|---|---|---|
+| `format_test.dart` | 3 | minggu 5/7 |
+| `get_notes_test.dart` | 2 | minggu 7 |
+| `note_test.dart` | 5 | minggu 7 |
+| `sync_test.dart` | 3 | minggu 7 |
+| `screenshot_test.dart` | 12 | 9 minggu 7 + 3 minggu 9 |
+| `search_test.dart` | 5 | minggu 9 (§2.4 → §4) |
+| `search_widget_test.dart` | 5 | **Addendum 6 Des** — menutup syarat codelab "+1 widget test untuk empty state" |
+| **Total** | **35** | |
+
+### A.2 Gerbang yang diklaim bersih tapi tidak
+
+| Klaim di dokumen ini | Kenyataan pada 6 Des | Koreksi |
+|---|---|---|
+| §3.4 / §5.3 / §8: `flutter analyze` → "No issues found!" | **2 issue** `curly_braces_in_flow_control_structures`: `search_notes.dart:24`, `posts_providers.dart:56` | kurung `{}` ditambahkan; perilaku identik; analyze kini 0 issue |
+| §5.3 / §8: `dart format` → "Bersih (tidak ada perubahan)" | **1 file berubah** (`screenshot_test.dart`) | diformat; kini 37 files (0 changed) |
+| §8: "3 screenshot diambil dari aplikasi yang berjalan" (README) | ketiganya hasil `RenderRepaintBoundary.toImageSync()` di widget test | diungkap di README §Screenshots |
+
+Ketiganya berpola sama: angka/klaim diketik dari ingatan minggu sebelumnya.
+Yang memperbaikinya hanya menjalankan perintahnya dan menempel keluaran aslinya.
+
+### A.3 Test screenshot minggu 9 tidak mengassert frame yang dipotret
+
+Versi lama tiga test pencarian memanggil `captureApp()` → isi query →
+`captureApp()` lagi. Karena `captureApp()` memanggil `tester.pumpWidget(app)`,
+frame kedua bukan hasil desain test melainkan efek samping (`State` elemen
+Flutter yang kebetulan bertahan saat tree di-update). Test-test itu **lulus
+hijau tanpa membuktikan klaim apa pun** — termasuk klaim README "tampil 2
+catatan", yang salah: seed `seedDirtyNotes()` punya 5 catatan dan hanya
+**satu** yang mengandung `belanja` (`'Belanja mingguan'`, baris 36).
+
+Perbaikan:
+
+1. Helper `captureFrame(tester, filename)` — memotret frame yang **sedang
+   berjalan** tanpa `pumpWidget`, dan `fail()` keras bila engine tidak
+   mengembalikan byte (versi lama diam-diam meninggalkan file lama yang salah).
+2. Tiap test pencarian mengassert isi frame **sebelum** memotret
+   (`findsOneWidget` / `findsNothing`), termasuk "empty state ADA **dan**
+   daftar HILANG" — dua hal berbeda.
+3. `captureSearchApp()` dihapus: **dead code** (didefinisikan, tidak pernah
+   dipanggil — 1 hit `rg` di seluruh file, yaitu baris definisinya sendiri).
+
+Bukti mesin (`sha256` 16 karakter pertama):
+
+| PNG | Lama | Baru | Keterangan |
+|---|---|---|---|
+| `search_results.png` | `FF34A6B92241EAE9` | `B790671FFC706C04` | berubah — 47 KB, bukan 96 KB daftar penuh |
+| `search_empty.png` | `34C356C29A8AACB3` | `2731E7BCEB63A997` | berubah |
+| `search_all.png` | `4A042265F1462911` | `4A042265F1462911` | **identik** dengan `notes_list_dirty.png` — memang seharusnya: query kosong = daftar tanpa filter |
+
+Capture ulang dua kali menghasilkan hash yang sama (determinis), jadi selisih
+lama≠baru bukan non-determinisme render.
+
+**Kalibrasi (penting, supaya temuan ini tidak dilebih-lebihkan).** PNG lama
+ternyata kebetulan menampilkan hasil yang benar: `search_results.png` 48 416
+byte dan `search_empty.png` 45 438 byte — jauh dari 96 078 byte milik daftar
+tanpa filter — karena `pumpWidget` ulang mempertahankan `State` elemen alih-alih
+membangun tree baru. Yang cacat bukan isi screenshotnya, melainkan **jaminannya**:
+nol assertion berarti test itu tetap hijau bila perubahan berikutnya membuat
+frame kedua memotret daftar tanpa filter. `search_all.png` yang identik dengan
+`notes_list_dirty.png` justru bukan bug — query kosong memang berarti tanpa
+filter.
+
+### A.4 Grep sterilitas di dokumen ini — dijalankan ulang dengan kontrol positif
+
+`rg` **tersedia** di mesin ini (ripgrep 16.0.0), sehingga catatan lingkungan di
+`docs/grep_verification.md` ("`rg` tidak terpasang") sudah tidak berlaku.
+Perintah codelab dijalankan apa adanya pada 6 Des:
+
+```bash
+# 1. presentation bebas data mentah
+rg -n "Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreferences\.getInstance|jsonDecode" \
+   lib/features/notes/presentation lib/features/posts/presentation
+# -> 0 hasil
+
+# 2. domain + core bebas framework
+rg -n "import 'package:flutter|import 'package:dio|import 'package:sqflite|import 'package:firebase" \
+   lib/features/notes/domain lib/features/posts/domain lib/core
+# -> 0 hasil
+```
+
+"0 hasil" tidak berarti apa-apa tanpa kontrol positif, jadi keduanya diuji
+silang pada 6 Des:
+
+| Kontrol positif | Perintah | Hasil |
+|---|---|---|
+| Pola #1 memang bisa match di lokasi itu | `rg -n "import 'package:flutter" lib/features/notes/presentation` | **8** |
+| Pola #2 memang bisa match di lokasi itu (file yang benar) | `rg -l "import 'package:(sqflite\|dio\|shared_preferences\|firebase)" lib` | **5** file, semuanya di `features/*/data/**` |
+
+Jadi: 0 di domain/presentation **dan** 5 di data → arah panah dependensi benar,
+bukan grep yang salah sasaran.
+
+### A.5 Nomor §7 dilompati
+
+Dokumen asli melompat dari §6 ke §8 tanpa §7. Tidak ada isi yang hilang —
+§6 (AI Review) langsung diikuti §8 (Ringkasan Hasil Akhir). Nomor `7` sengaja
+**tidak** dipakai untuk addendum ini agar penomoran §1–§8 tetap terbaca sebagai
+sejarah; addendum ditaruh di akhir sebagai §9.
+
+### A.6 Disclosure: output AI di §2 dan §6 adalah simulasi
+
+§2 sudah menulis ini di baris pertamanya ("Output ini **simulasi** seolah-olah
+dari AI coding assistant. Saya sengaja menyisipkan **1 halusinasi** …"), dan §6.2
+juga menandai output review-nya sebagai simulasi. Yang **belum** dilakukan:
+mengatakannya di README, tempat orang benar-benar membaca. Sudah ditutup di
+README §Workflow → §2 Generate.
+
+Konsekuensi yang harus diterima jujur: bug `contains()` case-sensitive tidak
+"ditemukan" lewat pembacaan kode AI — bug itu ditanam, lalu dibuktikan dengan
+test merah. Mekanisme verifikasinya tetap bernilai sebagai latihan; klaim
+"AI menghasilkan bug ini" tidak.
+
+### A.7 Anggaran "maks 80 baris" terlampaui dan dilaporkan salah
+
+§5.4 melaporkan total ~65 baris (✅ < 80). Ukuran nyata 6 Des:
+
+| Unit | Baris |
+|---|---|
+| `search_notes.dart` (baru) | 32 |
+| `search_bar.dart` (baru) | 30 |
+| segmen pencarian `notes_providers.dart` (35–80, berbatas marker `BARU`/`AKHIR BARU`) | 46 |
+| kelas `_SearchResults` `notes_page.dart` (229–317) | 89 |
+| integrasi `notes_page.dart` (import 9, pemakaian 95–96, `child:` 101) | 4 |
+| **Total** | **≈ 201** |
+
+Yang di bawah 80 hanya 2 file baru (62). Penyebab pembengkakan: `_SearchResults`
+menulis ulang 3 cabang `AsyncValue.when` **plus dua** varian empty state
+(query kosong tanpa catatan ≠ query ada tapi tak cocok) — tidak diantisipasi
+prompt. Pelajaran yang dibawa ke minggu 10: batas baris harus dinyatakan **per
+unit kerja** (per file/per fungsi), bukan per fitur, karena yang bisa diperiksa
+hanya yang terukur.

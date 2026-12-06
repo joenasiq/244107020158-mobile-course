@@ -34,7 +34,8 @@ class FakeNoteRepository implements NoteRepository {
       return (
         notes: const <Note>[],
         failure: LocalFailure(
-            'Gagal membaca catatan dari penyimpanan lokal. (db locked, simulasi)'),
+          'Gagal membaca catatan dari penyimpanan lokal. (db locked, simulasi)',
+        ),
       );
     }
     return (
@@ -45,7 +46,10 @@ class FakeNoteRepository implements NoteRepository {
 
   @override
   Future<({Note? note, Failure? failure})> fetchNote(int id) async {
-    return (note: items.where((note) => note.id == id).firstOrNull, failure: null);
+    return (
+      note: items.where((note) => note.id == id).firstOrNull,
+      failure: null,
+    );
   }
 
   @override
@@ -76,7 +80,8 @@ class FakeNoteRepository implements NoteRepository {
       return (
         count: 0,
         failure: LocalFailure(
-            'Gagal membaca catatan dari penyimpanan lokal. (db locked, simulasi)'),
+          'Gagal membaca catatan dari penyimpanan lokal. (db locked, simulasi)',
+        ),
       );
     }
     return (count: items.where((note) => note.dirty).length, failure: null);

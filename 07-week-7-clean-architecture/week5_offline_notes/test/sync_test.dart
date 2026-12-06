@@ -13,30 +13,27 @@ void main() {
     // -------------------------------------------------------------------------
     // Test Case 1: tidak ada catatan dirty -> langsung 0, tanpa delay
     // -------------------------------------------------------------------------
-    test('mengembalikan 0 dan tidak mengubah data bila tidak ada dirty',
-        () async {
-      final repo = FakeNoteRepository(
-        items: [
-          Note(
-            id: 1,
-            title: 'bersih',
-            updatedAt: DateTime(2026, 9, 18),
-          ),
-        ],
-      );
+    test(
+      'mengembalikan 0 dan tidak mengubah data bila tidak ada dirty',
+      () async {
+        final repo = FakeNoteRepository(
+          items: [
+            Note(id: 1, title: 'bersih', updatedAt: DateTime(2026, 9, 18)),
+          ],
+        );
 
-      final result = await SyncNotes(repo).call();
+        final result = await SyncNotes(repo).call();
 
-      expect(result.failure, isNull);
-      expect(result.synced, 0);
-      expect((await repo.countDirty()).count, 0);
-    });
+        expect(result.failure, isNull);
+        expect(result.synced, 0);
+        expect((await repo.countDirty()).count, 0);
+      },
+    );
 
     // -------------------------------------------------------------------------
     // Test Case 2: antrean dirty diproses berurutan lalu ditandai bersih
     // -------------------------------------------------------------------------
-    test('memproses antrean dirty dan menandai semua catatan bersih',
-        () async {
+    test('memproses antrean dirty dan menandai semua catatan bersih', () async {
       final repo = FakeNoteRepository(
         items: [
           Note(
@@ -45,11 +42,7 @@ void main() {
             updatedAt: DateTime(2026, 9, 19),
             dirty: true,
           ),
-          Note(
-            id: 2,
-            title: 'bersih',
-            updatedAt: DateTime(2026, 9, 18),
-          ),
+          Note(id: 2, title: 'bersih', updatedAt: DateTime(2026, 9, 18)),
           Note(
             id: 3,
             title: 'kotor 2',

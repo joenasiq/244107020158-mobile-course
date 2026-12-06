@@ -1,0 +1,22 @@
+# Gitignore root repository portofolio Pemrograman Mobile.
+#
+# Ditambahkan pada review minggu 8 (Refactoring Challenge: "file tak
+# terlacak yang seharusnya di-ignore"). Setiap project Flutter sudah
+# punya .gitignore sendiri di foldernya; file ini menutup celah yang
+# lolos dari ignore per-project:
+#
+# 1. Artefak build — pernah ter-commit satu kali
+#    (`06-.../android/build/reports/problems/problems-report.html`)
+#    karena .gitignore per-project hanya meng-cover `/build` di root
+#    project, bukan path nested.
+**/build/
+
+# 2. Toolchain IDE JetBrains — konfigurasi lokal, bukan deliverable.
+#    Sepuluh file .idea/ pernah ter-commit (terverifikasi 6 Des 2026:
+#    `git ls-files .idea` -> 10); dilepas dari tracking via
+#    `git rm -r --cached .idea` (lihat README minggu 8 §Eksekusi).
+.idea/
+
+# 3. Cache SDK per-project (amanan ganda; biasanya sudah dicover
+#    .gitignore bawaan `flutter create`).
+**/.dart_tool/

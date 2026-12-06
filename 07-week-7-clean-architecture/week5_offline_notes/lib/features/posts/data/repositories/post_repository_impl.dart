@@ -25,11 +25,9 @@ import '../dio_client.dart';
 import '../models/post_model.dart';
 
 class PostRepositoryImpl implements PostRepository {
-  PostRepositoryImpl({
-    Future<Database> Function()? openDb,
-    Dio? dio,
-  })  : _openDb = openDb ?? openNotesDb,
-        _dio = dio ?? createDio();
+  PostRepositoryImpl({Future<Database> Function()? openDb, Dio? dio})
+    : _openDb = openDb ?? openNotesDb,
+      _dio = dio ?? createDio();
 
   final Future<Database> Function() _openDb;
   final Dio _dio;
@@ -60,7 +58,8 @@ class PostRepositoryImpl implements PostRepository {
       return (
         posts: const <Post>[],
         failure: NetworkFailure(
-            'Gagal memuat data dari jaringan. Gunakan cache lokal.'),
+          'Gagal memuat data dari jaringan. Gunakan cache lokal.',
+        ),
       );
     }
   }
@@ -72,12 +71,10 @@ class PostRepositoryImpl implements PostRepository {
     try {
       final db = await _openDb();
       final rows = await db.query('cached_posts', orderBy: 'id ASC');
-      final posts = rows
-          .map((row) {
-            final payload = row['payload'] as String? ?? '{}';
-            return PostModel.fromJson(jsonDecode(payload)).toEntity();
-          })
-          .toList();
+      final posts = rows.map((row) {
+        final payload = row['payload'] as String? ?? '{}';
+        return PostModel.fromJson(jsonDecode(payload)).toEntity();
+      }).toList();
       return (posts: posts, failure: null);
     } catch (e) {
       return (
@@ -94,18 +91,13 @@ class PostRepositoryImpl implements PostRepository {
     await db.transaction((txn) async {
       await txn.delete('cached_posts');
       for (final post in posts) {
-        await txn.insert(
-          'cached_posts',
-          {
-            'id': post.id,
-            'payload': jsonEncode(PostModel(
-              id: post.id,
-              title: post.title,
-              body: post.body,
-            ).toJson()),
-            'cached_at': cachedAt,
-          },
-        );
+        await txn.insert('cached_posts', {
+          'id': post.id,
+          'payload': jsonEncode(
+            PostModel(id: post.id, title: post.title, body: post.body).toJson(),
+          ),
+          'cached_at': cachedAt,
+        });
       }
     });
   }

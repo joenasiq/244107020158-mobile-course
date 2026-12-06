@@ -1,5 +1,17 @@
 # Verifikasi Grep — Dependency Rule (Minggu 7)
 
+> **Catatan 6 Des 2026 (audit minggu 9).** Angka `flutter test` di bawah
+> (`+22: 13 unit + 9 screenshot`) adalah keadaan minggu 7 pada saat refactor.
+> Project ini sudah berubah dua kali sejak itu: review minggu 8 menambahkan
+> `add_note_test.dart` (7 test) dan 1 screenshot validasi, sehingga hitungan
+> nyata kini **30** (`add_note` 7 + `format` 3 + `get_notes` 2 + `note` 5 +
+> `screenshot` 10 + `sync` 3). Grep sterilitas di bawah **sudah dijalankan
+> ulang** dengan kontrol positif dan tetap 0 (bukti: `docs/ai-log.md` §9 A.4 di
+> salinan minggu 9, dan `08-week-8-mid-project-review/docs/ai-review-vs-keputusan.md`).
+> Klaim pasangan `before_*.png` di bawah **berlaku untuk folder ini** — 10 file
+> itu ada di `../screenshots/`; yang tidak ada adalah salinan folder minggu 9
+> (0 file `before_*`), bukan aslinya.
+
 Dokumentasi ini mencatat hasil tiga pemeriksaan sterilitas codelab minggu 7,
 **sebelum** dan **sesudah** refactor. Semua pemeriksaan dijalankan dari root
 project `week5_offline_notes/`.

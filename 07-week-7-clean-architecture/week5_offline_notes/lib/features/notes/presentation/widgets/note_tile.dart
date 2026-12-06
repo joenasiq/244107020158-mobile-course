@@ -37,12 +37,7 @@ class NoteTile extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onDelete;
 
-  const NoteTile({
-    super.key,
-    required this.note,
-    this.onTap,
-    this.onDelete,
-  });
+  const NoteTile({super.key, required this.note, this.onTap, this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -50,28 +45,16 @@ class NoteTile extends StatelessWidget {
 
     return ListTile(
       onTap: onTap,
-      title: Text(
-        note.title,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (note.body.isNotEmpty)
-            Text(
-              note.body,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Text(note.body, maxLines: 1, overflow: TextOverflow.ellipsis),
           const SizedBox(height: 4),
           Row(
             children: [
-              Icon(
-                Icons.schedule,
-                size: 12,
-                color: theme.colorScheme.outline,
-              ),
+              Icon(Icons.schedule, size: 12, color: theme.colorScheme.outline),
               const SizedBox(width: 4),
               // Expanded agar tanggal tidak memaksa badge keluar layar
               // saat lebar terbatas (mencegah overflow).
@@ -86,10 +69,7 @@ class NoteTile extends StatelessWidget {
                 ),
               ),
               // Badge hanya tampil saat catatan belum tersinkron.
-              if (note.dirty) ...const [
-                SizedBox(width: 8),
-                DirtyBadge(),
-              ],
+              if (note.dirty) ...const [SizedBox(width: 8), DirtyBadge()],
             ],
           ),
         ],

@@ -27,8 +27,9 @@ class ForceOfflineNotifier extends Notifier<bool> {
   void setForceOffline(bool value) => state = value;
 }
 
-final forceOfflineProvider =
-    NotifierProvider<ForceOfflineNotifier, bool>(ForceOfflineNotifier.new);
+final forceOfflineProvider = NotifierProvider<ForceOfflineNotifier, bool>(
+  ForceOfflineNotifier.new,
+);
 
 /// Notifier cache posts dengan strategi cache-first.
 ///
@@ -37,9 +38,9 @@ final forceOfflineProvider =
 class PostsCacheNotifier extends AsyncNotifier<List<Post>> {
   @override
   Future<List<Post>> build() async {
-    final result = await ref.watch(postRepositoryProvider).loadCacheFirst(
-          online: !ref.read(forceOfflineProvider),
-        );
+    final result = await ref
+        .watch(postRepositoryProvider)
+        .loadCacheFirst(online: !ref.read(forceOfflineProvider));
     if (result.failure != null) throw result.failure!;
     return result.posts;
   }
@@ -51,7 +52,9 @@ class PostsCacheNotifier extends AsyncNotifier<List<Post>> {
     final result = await ref.read(postRepositoryProvider).refresh();
     if (result.failure != null) {
       // Gagal (misal offline): pertahankan data lama bila ada.
-      if (!state.hasValue) state = AsyncError(result.failure!, StackTrace.empty);
+      if (!state.hasValue) {
+        state = AsyncError(result.failure!, StackTrace.empty);
+      }
       return;
     }
     state = AsyncData(result.posts);
@@ -60,6 +63,6 @@ class PostsCacheNotifier extends AsyncNotifier<List<Post>> {
 
 final postsCacheProvider =
     AsyncNotifierProvider<PostsCacheNotifier, List<Post>>(
-  PostsCacheNotifier.new,
-  retry: (retryCount, error) => null,
-);
+      PostsCacheNotifier.new,
+      retry: (retryCount, error) => null,
+    );

@@ -15,10 +15,8 @@ import 'features/settings/presentation/pages/settings_page.dart';
 final List<RouteBase> appRoutes = [
   // Rute tab utama (Catatan & Pengaturan) dibungkus NavigationBar.
   ShellRoute(
-    builder: (context, state, child) => MainNavigationScaffold(
-      location: state.uri.path,
-      child: child,
-    ),
+    builder: (context, state, child) =>
+        MainNavigationScaffold(location: state.uri.path, child: child),
     routes: [
       GoRoute(
         path: AppRoutes.home,
@@ -42,10 +40,7 @@ final List<RouteBase> appRoutes = [
 
 /// Membuat instance GoRouter dengan lokasi awal yang bisa dikustomisasi.
 GoRouter createAppRouter({String initialLocation = AppRoutes.home}) {
-  return GoRouter(
-    initialLocation: initialLocation,
-    routes: appRoutes,
-  );
+  return GoRouter(initialLocation: initialLocation, routes: appRoutes);
 }
 
 /// Scaffold utama pembungkus rute tab yang menampilkan NavigationBar.

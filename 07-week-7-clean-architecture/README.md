@@ -35,7 +35,7 @@ rg "import 'package:flutter|import 'package:dio|import 'package:sqflite|import '
 
 # 3. Static analysis + test
 flutter analyze   # No issues found!
-flutter test      # +22: All tests passed!
+flutter test      # +22 saat minggu 7; +30 setelah PR feat/notes-validation (lihat catatan di §Testing)
 ```
 
 ## AI Verification Checklist
@@ -103,6 +103,19 @@ Architecture):
 Fake di `test/fakes.dart` **mengimplementasikan** interface domain (bukan
 extends kelas konkret lama) — bukti praktis prinsip Liskov.
 
+> **Catatan update (minggu 8 — PR `feat/notes-validation`).** Project ini
+> menjadi target review tengah semester; satu perubahan kecil masuk ke
+> folder minggu 7 sesuai aturan codelab ("lanjutkan project minggu 5–7,
+> bukan project baru"): aturan judul kosong dipindah dari widget ke use
+> case `AddNote` (domain), `ValidationFailure` ditambahkan ke core, dan
+> `test/add_note_test.dart` (7 test) + 1 screenshot state validasi
+> ditambahkan. Angka test menjadi **+30** (`flutter analyze` 0 issue,
+> `dart format` 0 changed — utang formatter minggu 7 sekaligus dilunaskan).
+> 22 test lama tidak diubah satu baris pun dan tetap hijau; 9 screenshot
+> lama byte-identik. Bukti & alasan:
+> [`../08-week-8-mid-project-review/`](../08-week-8-mid-project-review/)
+> (`README.md`, `docs/review-checklist.md`, `docs/ai-review-vs-keputusan.md`).
+
 ## Refleksi
 
 - Mengapa interface repository harus tinggal di domain, bukan di data? Apa yang rusak bila dibalik?
@@ -140,7 +153,7 @@ cd 07-week-7-clean-architecture/week5_offline_notes
 flutter pub get
 flutter run        # atau: flutter run -d <device>
 flutter analyze    # diharapkan: No issues found!
-flutter test       # diharapkan: +22: All tests passed!
+flutter test       # diharapkan: +30 setelah PR minggu 8 (+22 saat minggu 7)
 ```
 
 Grep sterilitas (Windows PowerShell, dari root project):

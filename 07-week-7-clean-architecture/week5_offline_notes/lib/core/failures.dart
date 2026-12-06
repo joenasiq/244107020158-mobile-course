@@ -27,3 +27,13 @@ class LocalFailure extends Failure {
 class NetworkFailure extends Failure {
   const NetworkFailure(super.message);
 }
+
+/// Kegagalan aturan bisnis / validasi input (bukan kegagalan sumber data).
+///
+/// Ditambahkan pada review minggu 8: aturan "judul catatan tidak boleh
+/// kosong" dipindah dari widget ke use case [AddNote]. Bedakan dari
+/// LocalFailure/NetworkFailure: validasi bukan kesalahan penyimpanan
+/// maupun jaringan, melainkan masukan user yang melanggar aturan domain.
+class ValidationFailure extends Failure {
+  const ValidationFailure(super.message);
+}

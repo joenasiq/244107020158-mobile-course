@@ -13,6 +13,7 @@ import 'package:campus_notify/pages/announcement_page.dart';
 import 'package:campus_notify/pages/home_page.dart';
 import 'package:campus_notify/pages/login_page.dart';
 import 'package:campus_notify/providers/auth_provider.dart';
+import 'package:campus_notify/providers/push_providers.dart';
 import 'package:campus_notify/routes.dart';
 
 import 'fakes.dart';
@@ -31,6 +32,7 @@ class ScreenshotBoundary extends SingleChildRenderObjectWidget {
 Widget buildScreenshotApp({
   bool loggedIn = false,
   String initialLocation = AppRoutes.login,
+  String? fcmToken,
 }) {
   final store = FakeTokenStore();
   final repo = FakeAuthRepository();
@@ -43,19 +45,12 @@ Widget buildScreenshotApp({
   final router = GoRouter(
     initialLocation: initialLocation,
     routes: [
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (_, _) => const LoginPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.home,
-        builder: (_, _) => const HomePage(),
-      ),
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginPage()),
+      GoRoute(path: AppRoutes.home, builder: (_, _) => const HomePage()),
       GoRoute(
         path: AppRoutes.announcement,
-        builder: (_, state) => AnnouncementPage(
-          id: state.pathParameters['id'] ?? '',
-        ),
+        builder: (_, state) =>
+            AnnouncementPage(id: state.pathParameters['id'] ?? ''),
       ),
     ],
   );
@@ -64,15 +59,15 @@ Widget buildScreenshotApp({
     overrides: [
       tokenStoreProvider.overrideWithValue(store),
       authRepositoryProvider.overrideWithValue(repo),
+      // Token FCM palsu: meniru apa yang ditulis listener onRegistered ke
+      // fcmTokenProvider di main.dart, tanpa menyentuh Firebase.
+      fcmTokenProvider.overrideWith(() => FcmTokenNotifier(fcmToken)),
     ],
     child: ScreenshotBoundary(
       child: MaterialApp.router(
         title: 'Campus Notify',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          colorSchemeSeed: Colors.indigo,
-          useMaterial3: true,
-        ),
+        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
         routerConfig: router,
       ),
     ),
@@ -122,8 +117,13 @@ Future<void> loadRealFonts() async {
   final flutterRoot = Platform.environment['FLUTTER_ROOT'];
   if (flutterRoot == null) return;
 
-  final fontDir =
-      p.join(flutterRoot, 'bin', 'cache', 'artifacts', 'material_fonts');
+  final fontDir = p.join(
+    flutterRoot,
+    'bin',
+    'cache',
+    'artifacts',
+    'material_fonts',
+  );
 
   const weights = [
     'roboto-regular.ttf',
@@ -156,18 +156,24 @@ void main() {
   setUpAll(loadRealFonts);
 
   testWidgets('screenshot: halaman login', (tester) async {
-    await captureApp(
-      tester,
-      'login_page.png',
-      buildScreenshotApp(),
-    );
+    await captureApp(tester, 'login_page.png', buildScreenshotApp());
   });
 
   testWidgets('screenshot: halaman home setelah login', (tester) async {
+    // Sekaligus bukti syarat codelab "tampilkan token di halaman Debug
+    // (terpotong)": kartu token ada di halaman ini. Tokennya palsu dan
+    // sengaja berbentuk seperti token asli (12 karakter pertama + ':' +
+    // sisanya) supaya pemotongan benar-benar teruji, bukan terlihat uji.
+    // Keadaan "token belum diterima" TIDAK perlu screenshot terpisah —
+    // perilakunya sudah diuji di test/home_token_test.dart.
     await captureApp(
       tester,
       'home_page.png',
-      buildScreenshotApp(loggedIn: true, initialLocation: AppRoutes.home),
+      buildScreenshotApp(
+        loggedIn: true,
+        initialLocation: AppRoutes.home,
+        fcmToken: 'dQw4w9WgXcQ:APA91bFlmZ9TKHdUqPq0xY_SECRET_JANGAN_BOCOR',
+      ),
     );
   });
 

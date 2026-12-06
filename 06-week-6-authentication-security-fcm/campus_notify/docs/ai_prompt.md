@@ -32,3 +32,42 @@ token, dan Firebase Cloud Messaging (push notification).
   `settings:`, `show()` semua parameter named.
 - Screenshot widget test tanpa Firebase (fake repository, pure UI test).
 - Kode FCM production-ready (bukan mock) karena akan dicoba di HP Android.
+
+## Perbaikan 6 Des 2026 — bukan hasil AI
+
+Audit minggu 8 atas minggu 6 menemukan satu bug blocker dan tiga syarat codelab
+yang belum dipenuhi. **Tidak satu pun diperbaiki lewat prompt AI.** Alasannya
+teknis, bukan prinsip: bug-nya berbentuk *siapa membaca variabel ini dan kapan*,
+yang hanya bisa dipastikan dengan grep struktural terhadap kode yang ada — AI
+tidak punya konteks lintas-file itu, dan menebaknya akan menghasilkan draf yang
+terlihat masuk akal tapi tidak terbukti.
+
+| Artefak baru | Asal | Kenapa tidak minta AI |
+|---|---|---|
+| `lib/messaging/token_mask.dart` (`maskFcmToken`, `kFcmTokenVisibleChars = 12`) | manual 6 Des | Aturan potong token harus **satu fungsi murni** yang dipakai UI *dan* `debugPrint`. Jalur yang lupa memotong adalah cara token bocor — jadi penempatannya, bukan implementasinya, yang jadi soal. 6 test di `token_mask_test.dart` (harapan diturunkan dari konstanta, bukan angka literal). |
+| `lib/providers/push_providers.dart` (`FcmTokenNotifier`) | manual 6 Des | Jembatan listener plugin → UI kartu Debug. README lama **mengklaim** ada UI token padahal tidak ada file-nya; mengarang prompt untuk "perbaiki UI" tanpa tahu bahwa klaim itu palsu hanya memindahkan kesalahan. |
+| `lib/messaging/banner_action.dart` (`resolveBannerTap` + `BannerTapOutcome`) | manual 6 Des | Keputusan klik banner diekstrak ke fungsi murni **meniru pola Refactoring #2** (`route_parser.dart`) yang sudah ada di project ini — supaya bisa diuji tanpa plugin. 8 test di `banner_action_test.dart`; urutan group-nya load-bearing karena `_bannerNavigate` adalah state modul yang bertahan antar test. |
+| `lib/messaging/push_service.dart` (`handleBannerPayload`, cold-start drain) | manual 6 Des | Tambal bug foreground: penulis `pendingDeepLink` (`push_service.dart:53`) vs satu-satunya pembaca (`:131`, di dalam `handleTerminated()` yang dipanggil sekali saat startup) → klik banner di sesi yang sama tidak pernah menavigasi dan **bocor ke peluncuran berikutnya**. Bukti struktural dari `git show HEAD`. |
+| `lib/main.dart` (`setBannerTapHandler(go)`) | manual 6 Des | Handler dipasang **setelah** GoRouter ada; `pendingDeepLink` diturunkan dari "mekanisme foreground" menjadi pengaman race cold-start. |
+
+### Prompt yang layak ditanyakan ke AI lain kali
+
+Yang tidak dilakukan minggu ini, dan justru berguna sebagai latihan verifikasi:
+
+1. "Given this file, list every read of `pendingDeepLink` and when each read
+   executes in the app lifecycle." → pertanyaan yang benar untuk bug itu;
+   jawabannya tetap harus dicek baris per baris, bukan ditempel.
+2. "Codelab minggu 6 mensyaratkan token ditampilkan terpotong di halaman Debug.
+   Daftar semua tempat nilai token keluar dari `onRegistered` di project ini."
+   → inventaris, bukan desain.
+3. Yang **tidak boleh** ditanyakan ke AI: isi `google-services.json`, API key
+   Firebase, atau token FCM apa pun. Codelab §"Beri konteks, bukan secret":
+   ganti dengan `TOKEN_PLACEHOLDER` sebelum prompting.
+
+### Bukti Chat
+
+> _Paste screenshot percakapan AI (ChatGPT / Claude / Gemini) di sini._
+
+**(Belum diisi — milik pemilik portofolio. Bagian perbaikan 6 Des di atas
+sengaja tidak memakai AI, jadi tidak ada transkrip yang bisa ditempel untuk
+bagian itu; yang bisa diisi adalah percakapan asli saat draf minggu 6 dibuat.)**

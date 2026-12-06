@@ -5,11 +5,7 @@
 import '../../domain/entities/post.dart';
 
 class PostModel extends Post {
-  const PostModel({
-    required super.id,
-    required super.title,
-    super.body = '',
-  });
+  const PostModel({required super.id, required super.title, super.body = ''});
 
   /// Null-safe: field yang hilang bernilai fallback aman (0 / '').
   factory PostModel.fromJson(Map<String, dynamic> json) {
@@ -20,11 +16,7 @@ class PostModel extends Post {
     );
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'body': body,
-      };
+  Map<String, dynamic> toJson() => {'id': id, 'title': title, 'body': body};
 
   /// Konversi ke entity domain murni (tanpa mapping).
   Post toEntity() => Post(id: id, title: title, body: body);

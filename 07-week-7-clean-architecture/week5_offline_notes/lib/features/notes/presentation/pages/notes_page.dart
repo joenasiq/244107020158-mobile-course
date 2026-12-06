@@ -77,10 +77,7 @@ class NotesPage extends ConsumerWidget {
               children: [
                 const Icon(Icons.error_outline, color: Colors.red, size: 48),
                 const SizedBox(height: 12),
-                Text(
-                  '$err',
-                  textAlign: TextAlign.center,
-                ),
+                Text('$err', textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 FilledButton(
                   onPressed: () => ref.invalidate(notesProvider),
@@ -149,8 +146,9 @@ class NotesPage extends ConsumerWidget {
             TextField(
               controller: bodyController,
               maxLines: 3,
-              decoration:
-                  const InputDecoration(hintText: 'Isi catatan (opsional)'),
+              decoration: const InputDecoration(
+                hintText: 'Isi catatan (opsional)',
+              ),
             ),
           ],
         ),
@@ -160,15 +158,29 @@ class NotesPage extends ConsumerWidget {
             child: const Text('Batal'),
           ),
           FilledButton(
-            onPressed: () {
-              final title = titleController.text.trim();
-              if (title.isNotEmpty) {
-                ref.read(notesProvider.notifier).addNote(
-                      title: title,
-                      body: bodyController.text.trim(),
-                    );
+            // Review minggu 8 (PR feat/notes-validation): aturan judul
+            // kosong tidak lagi dicek di sini (selama ini silent —
+            // dialog tertutup tanpa pesan). Keputusan ada di use case
+            // AddNote; UI hanya menampilkan pesannya dan membiarkan
+            // dialog tetap terbuka supaya user bisa memperbaiki judul.
+            onPressed: () async {
+              // Tangkap SEBELUM async gap: BuildContext tidak boleh
+              // dipakai sesudah await (lint use_build_context_synchronously).
+              final messenger = ScaffoldMessenger.of(context);
+              final navigator = Navigator.of(context);
+              final notifier = ref.read(notesProvider.notifier);
+
+              final failure = await notifier.addNote(
+                title: titleController.text,
+                body: bodyController.text,
+              );
+              if (failure != null) {
+                messenger
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(content: Text(failure.message)));
+                return; // dialog tetap terbuka, judul bisa diperbaiki
               }
-              Navigator.pop(context);
+              navigator.pop();
             },
             child: const Text('Simpan'),
           ),
@@ -216,9 +228,7 @@ class _SyncBanner extends StatelessWidget {
           Icon(
             isOffline ? Icons.cloud_off : Icons.schedule,
             size: 16,
-            color: isOffline
-                ? Colors.orange.shade800
-                : Colors.amber.shade800,
+            color: isOffline ? Colors.orange.shade800 : Colors.amber.shade800,
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -257,10 +267,7 @@ class _EmptyState extends StatelessWidget {
             color: theme.colorScheme.outline,
           ),
           const SizedBox(height: 12),
-          Text(
-            'Belum ada catatan',
-            style: theme.textTheme.titleMedium,
-          ),
+          Text('Belum ada catatan', style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(
             'Tekan + untuk membuat catatan pertama',

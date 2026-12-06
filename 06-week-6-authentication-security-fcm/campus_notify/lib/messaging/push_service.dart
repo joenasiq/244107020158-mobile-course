@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import 'banner_action.dart';
 import 'route_parser.dart';
 
 /// ===================================================================
@@ -22,7 +23,45 @@ import 'route_parser.dart';
 final _local = FlutterLocalNotificationsPlugin();
 
 /// Deep link tertunda dari klik banner local notification (foreground).
+///
+/// HANYA untuk klik yang datang sebelum router siap (race cold start).
+/// Klik normal saat aplikasi terbuka ditangani langsung oleh
+/// [setBannerTapHandler] → cabang `navigatedNow` di `resolveBannerTap`,
+/// jadi tidak lagi menunggu peluncuran berikutnya.
 String? pendingDeepLink;
+
+/// Handler navigasi yang dipasang [setBannerTapHandler]; null sebelum
+/// GoRouter tersedia. Kebetulan `null` inilah yang dulu membuat klik
+/// foreground tidak pernah menavigasi pada sesi itu.
+void Function(String route)? _bannerNavigate;
+
+/// Pasang handler navigasi untuk klik banner. Dipanggil `main()` SETELAH
+/// GoRouter tersedia — itu inti perbaikannya: plugin local notification
+/// diinisialisasi sebelum router ada, sehingga keputusan "klik → ke mana"
+/// tidak bisa ditetapkan pada waktu itu.
+///
+/// Sekalian menghabiskan titipan [pendingDeepLink] dari klik yang masuk
+/// sebelum handler terpasang, supaya tautan itu tidak tertunda ke sesi
+/// berikutnya.
+void setBannerTapHandler(void Function(String route) go) {
+  _bannerNavigate = go;
+  final leftover = pendingDeepLink;
+  if (leftover != null) {
+    pendingDeepLink = null;
+    go(leftover);
+  }
+}
+
+/// Titik keputusan TUNGGAL untuk klik banner.
+///
+/// Dipanggil oleh closure plugin `onDidReceiveNotificationResponse` DAN oleh
+/// test — jadi tidak ada jalur uji yang menyimpang dari kode produksi, dan
+/// variabel privat [_bannerNavigate] tetap tertutup.
+BannerTapOutcome handleBannerPayload(String? payload) => resolveBannerTap(
+  payload: payload,
+  navigate: _bannerNavigate,
+  defer: (route) => pendingDeepLink = route,
+);
 
 // ─── 1. Izin notifikasi ────────────────────────────────────────────
 
@@ -49,8 +88,10 @@ Future<void> initLocalNotifications() async {
   await _local.initialize(
     settings: const InitializationSettings(android: android, iOS: ios),
     onDidReceiveNotificationResponse: (response) {
-      // Klik banner foreground → simpan rute, akan diproses router.
-      pendingDeepLink = response.payload;
+      // Delegasi ke titik keputusan tunggal (lihat handleBannerPayload) —
+      // closure ini sengaja berbaris satu supaya tidak ada logika yang
+      // hidup di luar jangkauan test.
+      handleBannerPayload(response.payload);
     },
   );
 
@@ -63,7 +104,8 @@ Future<void> initLocalNotifications() async {
   );
   await _local
       .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>()
+        AndroidFlutterLocalNotificationsPlugin
+      >()
       ?.createNotificationChannel(channel);
 }
 
@@ -127,7 +169,9 @@ Future<void> handleTerminated(void Function(String route) go) async {
   final initial = await FirebaseMessaging.instance.getInitialMessage();
   if (initial != null) go(routeFromMessage(initial.data));
 
-  // Deep link dari klik banner local notification (foreground).
+  // Deep link yang tertinggal dari klik sebelum router siap (race cold
+  // start). Setelah setBannerTapHandler dipasang, jalur ini praktis kosong
+  // — dibiarkan sebagai pengaman, bukan sebagai mekanisme utama foreground.
   if (pendingDeepLink != null) {
     go(pendingDeepLink!);
     pendingDeepLink = null;

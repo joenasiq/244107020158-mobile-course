@@ -4,18 +4,12 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:week5_offline_notes/features/notes/domain/entities/note.dart';
-import 'package:week5_offline_notes/features/notes/presentation/providers/notes_providers.dart';
 import 'package:week5_offline_notes/features/posts/domain/entities/post.dart';
-import 'package:week5_offline_notes/features/posts/presentation/providers/posts_providers.dart';
-import 'package:week5_offline_notes/features/settings/presentation/providers/settings_providers.dart';
-import 'package:week5_offline_notes/main.dart';
-import 'package:week5_offline_notes/router.dart';
 
-import 'fakes.dart';
+import 'harness.dart';
 
 /// Pembungkus frame yang ingin di-capture.
 /// Diganti widget khusus agar RepaintBoundary milik framework
@@ -85,30 +79,14 @@ List<Post> seedPosts() => List.generate(
   ),
 );
 
-/// Fake forceOffline dengan nilai awal tetap (agar test deterministik).
-class _FixedForceOfflineNotifier extends ForceOfflineNotifier {
-  _FixedForceOfflineNotifier(this._initial);
-  final bool _initial;
-
-  @override
-  bool build() => _initial;
-}
-
-/// Fake cache posts: langsung mengembalikan seed tanpa sentuh
-/// jaringan atau database.
-class _StaticPostsCacheNotifier extends PostsCacheNotifier {
-  _StaticPostsCacheNotifier(this._posts);
-  final List<Post> _posts;
-
-  @override
-  Future<List<Post>> build() async => _posts;
-
-  @override
-  Future<void> refresh() async {}
-}
-
-/// Membangun aplikasi utuh dengan fake repository (deterministik:
-/// tanpa database sungguhan & tanpa jaringan).
+/// Membangun aplikasi utuh dengan fake repository (deterministik: tanpa
+/// database sungguhan & tanpa jaringan).
+///
+/// Wiring dasarnya (ProviderScope + override + GoRouter) dipakai bersama di
+/// `test/harness.dart` supaya widget test non-screenshot memakai aplikasi
+/// yang sama persis — bukan salinan yang bisa menyimpang. Yang ditambahkan
+/// di sini hanya [ScreenshotBoundary] dan seed posts 100 item yang dipakai
+/// halaman antrean offline.
 Widget buildScreenshotApp({
   required List<Note> notes,
   bool darkMode = false,
@@ -116,56 +94,38 @@ Widget buildScreenshotApp({
   Duration? fetchDelay,
   bool throwError = false,
   String initialLocation = '/',
-}) {
-  final prefs = FakePrefsRepository()
-    ..darkMode = darkMode
-    ..lastOpened = '2026-10-22T20:15:00.000';
+}) => buildTestApp(
+  notes: notes,
+  posts: seedPosts(),
+  darkMode: darkMode,
+  forceOffline: forceOffline,
+  fetchDelay: fetchDelay,
+  throwError: throwError,
+  initialLocation: initialLocation,
+  wrap: (child) => ScreenshotBoundary(child: child),
+);
 
-  return ProviderScope(
-    overrides: [
-      prefsRepositoryProvider.overrideWithValue(prefs),
-      noteRepositoryProvider.overrideWithValue(
-        FakeNoteRepository(
-          items: notes,
-          fetchDelay: fetchDelay,
-          throwError: throwError,
-        ),
-      ),
-      forceOfflineProvider.overrideWith(
-        () => _FixedForceOfflineNotifier(forceOffline),
-      ),
-      postsCacheProvider.overrideWith(
-        () => _StaticPostsCacheNotifier(seedPosts()),
-      ),
-    ],
-    child: ScreenshotBoundary(
-      child: MyApp(router: createAppRouter(initialLocation: initialLocation)),
-    ),
-  );
-}
-
-/// Mencapture frame aplikasi ke file PNG di folder screenshots/ mingguan
-/// (satu level di atas folder project).
-Future<void> captureApp(
-  WidgetTester tester,
-  String filename,
-  Widget app, {
-  Duration? initialPump,
-}) async {
-  // Viewport ukuran HP portrait: logis 393x852, skala 2x agar tajam.
+/// Set viewport ukuran HP portrait: logis 393x852, skala 2x agar tajam.
+void setPhoneViewport(WidgetTester tester) {
   tester.view.physicalSize = const Size(786, 1704);
   tester.view.devicePixelRatio = 2.0;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
+}
 
-  await tester.pumpWidget(app);
-  if (initialPump != null) {
-    // Berhenti di state loading (belum settle) untuk menangkap spinner.
-    await tester.pump(initialPump);
-  } else {
-    await tester.pumpAndSettle();
-  }
-
+/// Potret frame yang SEDANG BERJALAN, tanpa mem-pump ulang aplikasi.
+///
+/// Kenapa perlu fungsi terpisah? [captureApp] memanggil `pumpWidget(app)`,
+/// yang membangun ulang tree. Untuk state hasil interaksi (query pencarian
+/// yang sudah diketik, dialog yang sudah dibuka, SnackBar yang sudah muncul)
+/// memanggil captureApp sekali lagi berarti memotret keadaan AWAL, bukan
+/// keadaan yang ingin dibuktikan. Bug minggu 9 ada di sini: tiga test
+/// pencarian memanggil captureApp dua kali, jadi PNG terakhir bisa saja
+/// berisi daftar tanpa filter.
+///
+/// Gagal KERAS bila engine tidak mengembalikan byte — bukan diam-diam
+/// meninggalkan file lama yang salah di folder screenshots/.
+Future<void> captureFrame(WidgetTester tester, String filename) async {
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byWidgetPredicate((widget) => widget is ScreenshotBoundary),
   );
@@ -178,12 +138,36 @@ Future<void> captureApp(
     () async => image.toByteData(format: ui.ImageByteFormat.png),
   );
   if (rawBytes == null) {
-    throw StateError('toByteData tidak menghasilkan data PNG');
+    fail(
+      'captureFrame("$filename"): engine tidak mengembalikan byte PNG, '
+      'jadi file di screenshots/ TIDAK diperbarui.',
+    );
   }
 
   final file = File('../screenshots/$filename');
   file.createSync(recursive: true);
   file.writeAsBytesSync(rawBytes.buffer.asUint8List());
+}
+
+/// Mencapture frame aplikasi ke file PNG di folder screenshots/ mingguan
+/// (satu level di atas folder project).
+Future<void> captureApp(
+  WidgetTester tester,
+  String filename,
+  Widget app, {
+  Duration? initialPump,
+}) async {
+  setPhoneViewport(tester);
+
+  await tester.pumpWidget(app);
+  if (initialPump != null) {
+    // Berhenti di state loading (belum settle) untuk menangkap spinner.
+    await tester.pump(initialPump);
+  } else {
+    await tester.pumpAndSettle();
+  }
+
+  await captureFrame(tester, filename);
 
   // Drain sisa future/timer (mis. fetchDelay) agar testWidgets tidak gagal
   // karena "A Timer is still active".
@@ -238,38 +222,12 @@ Future<void> loadRealFonts() async {
   }
 }
 
-// ===== BARU: Screenshot pencarian (minggu 9) =====
-
-/// Helper untuk mencapture dengan query pencarian yang sudah diisi.
-Future<void> captureSearchApp(
-  WidgetTester tester,
-  String filename,
-  List<Note> notes, {
-  required String query,
-}) async {
-  await captureApp(tester, filename, buildScreenshotApp(
-    notes: notes,
-    initialLocation: '/',
-  ));
-  // Isi query pencarian
-  await tester.enterText(find.byType(TextField), query);
-  await tester.pumpAndSettle(const Duration(seconds: 1));
-  // Re-capture dengan state pencarian
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byWidgetPredicate((widget) => widget is ScreenshotBoundary),
-  );
-  final image = boundary.toImageSync(pixelRatio: 2.0);
-  final rawBytes = await tester.runAsync(
-    () async => image.toByteData(format: ui.ImageByteFormat.png),
-  );
-  if (rawBytes != null) {
-    final file = File('../screenshots/$filename');
-    file.createSync(recursive: true);
-    file.writeAsBytesSync(rawBytes.buffer.asUint8List());
-  }
-  await tester.pump(const Duration(seconds: 3));
-  await tester.pumpAndSettle();
-}
+// ===== Screenshot pencarian (minggu 9) =====
+//
+// Helper captureSearchApp yang dulu ada di sini DIHAPUS: ia tidak pernah
+// dipanggil (dead code) dan polanya salah — memanggil captureApp() dulu,
+// baru mengisi query, lalu capture ulang. Test di bawah memakai pola yang
+// benar: pump sekali → interaksi → ASSERTISI isi frame → captureFrame().
 
 void main() {
   // Muat font asli sebelum seluruh test screenshot.
@@ -362,62 +320,75 @@ void main() {
     );
   });
 
-  // ===== BARU: Screenshot pencarian (minggu 9) =====
+  // ===== Screenshot pencarian (minggu 9) =====
+  //
+  // Polanya: pump SEKALI → interaksi → ASSERTISI frame yang akan dipotret
+  // → captureFrame(). Assertion itu penting: tanpanya test hanya menjamin
+  // "ada file PNG", bukan "file PNG-nya menggambarkan keadaan yang
+  // diklaim README". Versi lama memanggil captureApp dua kali, sehingga
+  // klaim "tampil 2 catatan" tidak punya penjaga apa pun (dan salah).
 
   testWidgets('screenshot: pencarian dengan hasil', (tester) async {
-    await captureApp(
-      tester,
-      'search_results.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/',
-      ),
+    setPhoneViewport(tester);
+    await tester.pumpWidget(
+      buildScreenshotApp(notes: seedDirtyNotes(), initialLocation: '/'),
     );
-    // Isi query pencarian
+    await tester.pumpAndSettle();
+
     await tester.enterText(find.byType(TextField), 'belanja');
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    // Re-capture dengan state pencarian
-    await captureApp(
-      tester,
-      'search_results.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/',
-      ),
-    );
+
+    // Seed punya 5 catatan; hanya 'Belanja mingguan' mengandung 'belanja'.
+    expect(find.text('Belanja mingguan'), findsOneWidget);
+    expect(find.text('Ide praktikum week 5'), findsNothing);
+    expect(find.text('Rencana belajar'), findsNothing);
+    expect(find.text('Tidak ada catatan yang cocok'), findsNothing);
+
+    await captureFrame(tester, 'search_results.png');
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
   });
 
   testWidgets('screenshot: pencarian kosong (empty state)', (tester) async {
-    await captureApp(
-      tester,
-      'search_empty.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/',
-      ),
+    setPhoneViewport(tester);
+    await tester.pumpWidget(
+      buildScreenshotApp(notes: seedDirtyNotes(), initialLocation: '/'),
     );
-    // Isi query yang TIDAK cocok
+    await tester.pumpAndSettle();
+
     await tester.enterText(find.byType(TextField), 'zzz-tidak-ada');
     await tester.pumpAndSettle(const Duration(seconds: 1));
-    // Re-capture dengan empty state
-    await captureApp(
-      tester,
-      'search_empty.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/',
-      ),
-    );
+
+    // Empty state harus MUNCUL, dan daftar harus benar-benar hilang —
+    // keduanya dicek, karena "teks empty state ada" saja tidak membuktikan
+    // catatan lain tidak ikut ter-render di bawahnya.
+    expect(find.text('Tidak ada catatan yang cocok'), findsOneWidget);
+    expect(find.text('Belanja mingguan'), findsNothing);
+    expect(find.text('Ide praktikum week 5'), findsNothing);
+
+    await captureFrame(tester, 'search_empty.png');
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
   });
 
-  testWidgets('screenshot: pencarian query kosong (semua catatan)', (tester) async {
-    await captureApp(
-      tester,
-      'search_all.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/',
-      ),
+  testWidgets('screenshot: pencarian query kosong (semua catatan)', (
+    tester,
+  ) async {
+    setPhoneViewport(tester);
+    await tester.pumpWidget(
+      buildScreenshotApp(notes: seedDirtyNotes(), initialLocation: '/'),
     );
+    await tester.pumpAndSettle();
+
+    // Query kosong = semua 5 catatan tampil.
+    expect(find.text('Belanja mingguan'), findsOneWidget);
+    expect(find.text('Ide praktikum week 5'), findsOneWidget);
+    expect(find.text('Rencana belajar'), findsOneWidget);
+    expect(find.text('Tontonan akhir pekan'), findsOneWidget);
+    expect(find.text('Catatan rapat TI-3D'), findsOneWidget);
+
+    await captureFrame(tester, 'search_all.png');
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
   });
 }

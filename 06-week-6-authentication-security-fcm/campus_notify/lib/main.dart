@@ -5,7 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'messaging/push_service.dart';
+import 'messaging/token_mask.dart';
 import 'providers/auth_provider.dart';
+import 'providers/push_providers.dart';
 import 'router.dart';
 
 /// Background handler WAJIB didaftarkan di top-level (sebelum runApp).
@@ -40,30 +42,56 @@ void main() async {
   );
 
   // 8. Inisialisasi FCM & network calls di background setelah UI tampil
-  _initPushNotifications(router);
+  _initPushNotifications(container, router);
 }
 
 /// Inisialisasi background untuk FCM agar tidak memblokir render UI awal.
-Future<void> _initPushNotifications(GoRouter router) async {
+///
+/// [container] dipakai untuk menulis token FCM ke [fcmTokenProvider] dari
+/// luar widget tree (halaman Debug di HomePage membacanya lewat ref.watch).
+Future<void> _initPushNotifications(
+  ProviderContainer container,
+  GoRouter router,
+) async {
   try {
     // Minta izin notifikasi (Android 13+ / iOS).
     await requestNotificationPermission();
 
     // FCM token lifecycle: ambil, kirim ke backend, pantau refresh.
+    // Callback ini dipanggil SEKALI saat registrasi awal dan SETIAP KALI
+    // token berotasi (stream onRegistered) — tanpa itu backend menyimpan
+    // token basi dan push hilang tanpa suara.
     await initFcmToken(
       onToken: (token) async {
-        debugPrint('FCM token: ${token.substring(0, 12)}...');
+        // (a) Terbitkan ke halaman Debug (terpotong oleh maskFcmToken).
+        container.read(fcmTokenProvider.notifier).set(token);
+        // (b) Log hanya versi terpotong — token penuh dilarang muncul.
+        debugPrint('FCM token: ${maskFcmToken(token)}');
+        // (c) Kirim ke backend. Backend kampus belum ada, jadi titik ini
+        //     didokumentasikan: POST /devices  body {"fcm_token": ...,
+        //     "platform": "android"} via api_client (lihat README §Backend).
       },
     );
 
     // Langganan topik broadcast kampus.
     await subscribeToTopic('pengumuman-kampus');
 
-    // Foreground listener + handler klik notifikasi.
-    listenForeground((route) => router.go(route));
+    // SATU fungsi navigasi untuk ketiga jalur klik — tidak ada jalur yang
+    // punya salinan logika sendiri (Refactoring Challenge #1 spirit).
+    void go(String route) => router.go(route);
+
+    // Foreground (onMessage → banner lokal) + background (onMessageOpenedApp).
+    listenForeground(go);
+
+    // INTI PERBAIKAN audit minggu 8: router baru tersedia SEKARANG, sedangkan
+    // plugin local notification diinisialisasi sebelum runApp. Tanpa baris
+    // ini, klik banner saat aplikasi terbuka hanya menabung payload yang
+    // baru dimakan pada peluncuran BERIKUTNYA — bug silent, deep link
+    // foreground tidak bekerja (lihat lib/messaging/banner_action.dart).
+    setBannerTapHandler(go);
 
     // Cek apakah dibuka dari klik notifikasi saat terminated.
-    await handleTerminated((route) => router.go(route));
+    await handleTerminated(go);
   } catch (e) {
     debugPrint('Inisialisasi push notification ditunda/gagal: $e');
   }
@@ -83,10 +111,7 @@ class CampusNotifyApp extends ConsumerWidget {
     return MaterialApp.router(
       title: 'Campus Notify',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorSchemeSeed: Colors.indigo,
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
       routerConfig: router,
     );
   }

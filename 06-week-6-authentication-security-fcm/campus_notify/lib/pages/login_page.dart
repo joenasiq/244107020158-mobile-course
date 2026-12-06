@@ -40,9 +40,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       if (next.hasError && !next.isLoading) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              next.error.toString().replaceAll('Exception: ', ''),
-            ),
+            content: Text(next.error.toString().replaceAll('Exception: ', '')),
             backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
@@ -50,9 +48,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Login Campus Notify'),
-      ),
+      appBar: AppBar(title: const Text('Login Campus Notify')),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24.0),
@@ -78,17 +74,15 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     Text(
                       'Selamat Datang',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Silakan masuk dengan akun kampus Anda',
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey[600],
-                          ),
+                      style: Theme.of(context).textTheme.bodyMedium
+                          ?.copyWith(color: Colors.grey[600]),
                     ),
                     const SizedBox(height: 24),
                     TextFormField(

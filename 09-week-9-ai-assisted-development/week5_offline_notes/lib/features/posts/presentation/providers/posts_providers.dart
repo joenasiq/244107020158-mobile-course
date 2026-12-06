@@ -52,8 +52,9 @@ class PostsCacheNotifier extends AsyncNotifier<List<Post>> {
     final result = await ref.read(postRepositoryProvider).refresh();
     if (result.failure != null) {
       // Gagal (misal offline): pertahankan data lama bila ada.
-      if (!state.hasValue)
+      if (!state.hasValue) {
         state = AsyncError(result.failure!, StackTrace.empty);
+      }
       return;
     }
     state = AsyncData(result.posts);

@@ -13,8 +13,7 @@ void main() {
     // Test Case 1: fromMap aman terhadap field yang hilang
     // (mapping kini hanya hidup di NoteModel — entity Note murni)
     // -------------------------------------------------------------------------
-    test('fromMap harus mengembalikan fallback aman saat field map hilang',
-        () {
+    test('fromMap harus mengembalikan fallback aman saat field map hilang', () {
       // 1. Hanya title yang tersedia; id, body, updated_at, dirty hilang
       final note = NoteModel.fromMap({'title': 'Belanja'});
 
@@ -71,8 +70,7 @@ void main() {
     // -------------------------------------------------------------------------
     // Test Case 4: provider sukses dengan repository palsu
     // -------------------------------------------------------------------------
-    test('provider mengembalikan data saat repository palsu sukses',
-        () async {
+    test('provider mengembalikan data saat repository palsu sukses', () async {
       // 1. ProviderContainer terisolasi dengan override repository palsu
       final container = ProviderContainer(
         overrides: [
@@ -97,8 +95,7 @@ void main() {
     // Test Case 5: provider error dengan repository palsu
     // Refactoring #3: failure ramah (bukan exception mentah) mencapai UI
     // -------------------------------------------------------------------------
-    test(
-        'provider menghasilkan AsyncError berisi Failure saat '
+    test('provider menghasilkan AsyncError berisi Failure saat '
         'repository palsu gagal', () async {
       // 1. Override repository palsu yang selalu gagal
       final container = ProviderContainer(

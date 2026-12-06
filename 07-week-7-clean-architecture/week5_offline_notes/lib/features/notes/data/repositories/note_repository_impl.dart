@@ -15,7 +15,7 @@ import '../models/note_model.dart';
 
 class NoteRepositoryImpl implements NoteRepository {
   NoteRepositoryImpl({Future<Database> Function()? openDb})
-      : _openDb = openDb ?? openNotesDb;
+    : _openDb = openDb ?? openNotesDb;
 
   final Future<Database> Function() _openDb;
 
@@ -24,8 +24,9 @@ class NoteRepositoryImpl implements NoteRepository {
     try {
       final db = await _openDb();
       final rows = await db.query('notes', orderBy: 'updated_at DESC');
-      final notes =
-          rows.map((row) => NoteModel.fromMap(row).toEntity()).toList();
+      final notes = rows
+          .map((row) => NoteModel.fromMap(row).toEntity())
+          .toList();
       return (notes: notes, failure: null);
     } catch (e) {
       return (
@@ -39,8 +40,7 @@ class NoteRepositoryImpl implements NoteRepository {
   Future<({Note? note, Failure? failure})> fetchNote(int id) async {
     try {
       final db = await _openDb();
-      final rows =
-          await db.query('notes', where: 'id = ?', whereArgs: [id]);
+      final rows = await db.query('notes', where: 'id = ?', whereArgs: [id]);
       if (rows.isEmpty) return (note: null, failure: null);
       return (note: NoteModel.fromMap(rows.first).toEntity(), failure: null);
     } catch (e) {
@@ -98,8 +98,9 @@ class NoteRepositoryImpl implements NoteRepository {
   Future<({int count, Failure? failure})> countDirty() async {
     try {
       final db = await _openDb();
-      final rows = await db
-          .rawQuery('SELECT COUNT(*) AS c FROM notes WHERE dirty = 1');
+      final rows = await db.rawQuery(
+        'SELECT COUNT(*) AS c FROM notes WHERE dirty = 1',
+      );
       return (count: ((rows.first['c'] as num?)?.toInt() ?? 0), failure: null);
     } catch (e) {
       return (count: 0, failure: LocalFailure('Gagal membaca antrean sync.'));

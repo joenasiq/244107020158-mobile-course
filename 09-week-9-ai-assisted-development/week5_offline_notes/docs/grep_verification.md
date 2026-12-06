@@ -1,5 +1,21 @@
 # Verifikasi Grep — Dependency Rule (Minggu 7)
 
+> **Kepala dokumen ini ditambahkan 6 Des 2026 (audit minggu 9).**
+> File ini **bukan** catatan minggu 9. Ia adalah dokumen verifikasi minggu 7
+> yang ikut tersalin bersama folder project `week5_offline_notes/` ke folder
+> minggu 9 dan minggu 10 — sehingga pembaca yang membuka
+> `09-week-9-ai-assisted-development/…/docs/` bisa mengira ini bukti minggu 9.
+>
+> Tiga konsekuensi yang harus diketahui sebelum memakai angka di dalamnya:
+>
+> | Klaim di file ini | Keadaan sebenarnya |
+> |---|---|
+> | "Bukti pasangan `before_*` / `after` ada di folder `../../screenshots/`" | **Benar untuk salinan minggu 7** (10 file `before_*.png` terverifikasi ada di `07-week-7-clean-architecture/screenshots/`), **salah untuk salinan minggu 9** — folder `09-week-9-ai-assisted-development/screenshots/` berisi 0 file `before_*`. Salinan ini menyimpan klaimnya tanpa buktinya. |
+> | `flutter test` → `+22 (13 unit + 9 screenshot)` | Angka minggu 7 pada saat refactor. Folder minggu 9 berisi 30 test saat diwarisi (22 + 5 `search_test` + 3 screenshot pencarian), dan **35** setelah audit 6 Des menambahkan `search_widget_test.dart`. |
+> | "`rg` (ripgrep) tidak terpasang di mesin ini, jadi pola dijalankan dengan `Select-String`" | **Tidak berlaku lagi.** `rg --version` → ripgrep 16.0.0 (6 Des 2026). Perintah codelab di bagian atas file ini bisa dijalankan apa adanya — dan sudah dijalankan ulang, termasuk **kontrol positif** yang tidak ada di versi lama: `rg -n "import 'package:flutter" lib/features/notes/presentation` → **8**, `rg -l "import 'package:(sqflite\|dio\|shared_preferences\|firebase)" lib` → **5** file semuanya di `features/*/data/**`. Tanpa kontrol itu, "0 hasil" tidak membedakan "steril" dari "grep salah sasaran". Hasil re-run + kontrol: `docs/ai-log.md` §9 (A.4). |
+>
+> Isi di bawah dibiarkan apa adanya sebagai rekaman minggu 7.
+
 Dokumentasi ini mencatat hasil tiga pemeriksaan sterilitas codelab minggu 7,
 **sebelum** dan **sesudah** refactor. Semua pemeriksaan dijalankan dari root
 project `week5_offline_notes/`.

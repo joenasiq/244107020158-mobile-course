@@ -2,7 +2,7 @@
 //
 // Arah panah dependensi (dependency rule):
 //   data (NoteRepositoryImpl)  -->  domain (NoteRepository)
-//   domain (GetNotes, SyncNotes) menerima ABSTRAKSI, bukan implementasi
+//   domain (GetNotes, SyncNotes, AddNote) menerima ABSTRAKSI, bukan implementasi
 //   presentation (notifier) memanggil use case / repository via ref
 // Widget tidak pernah `new Repository()` sendiri (Dependency Inversion).
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +12,7 @@ import '../../../posts/presentation/providers/posts_providers.dart';
 import '../../data/repositories/note_repository_impl.dart';
 import '../../domain/entities/note.dart';
 import '../../domain/repositories/note_repository.dart';
+import '../../domain/usecases/add_note.dart';
 import '../../domain/usecases/get_notes.dart';
 import '../../domain/usecases/sync_notes.dart';
 
@@ -31,6 +32,11 @@ final syncNotesProvider = Provider<SyncNotes>((ref) {
   return SyncNotes(ref.watch(noteRepositoryProvider));
 });
 
+/// Domain layer: use case validasi + simpan catatan baru (review minggu 8).
+final addNoteProvider = Provider<AddNote>((ref) {
+  return AddNote(ref.watch(noteRepositoryProvider));
+});
+
 /// Notifier daftar catatan lokal.
 ///
 /// Seluruh mutasi (tambah/hapus) disimpan ke local dulu dengan dirty
@@ -46,9 +52,16 @@ class NotesNotifier extends AsyncNotifier<List<Note>> {
   }
 
   /// Tambah catatan baru (selalu dirty karena belum tersinkron).
-  Future<void> addNote({required String title, String body = ''}) async {
-    await ref.read(noteRepositoryProvider).addNote(title: title, body: body);
+  ///
+  /// Review minggu 8 (PR feat/notes-validation): aturan "judul tidak boleh
+  /// kosong" dipindah ke use case [AddNote]; notifier tidak lagi memanggil
+  /// repository langsung. Return [Failure]? supaya UI bisa menampilkan
+  /// pesan validasi — sebelumnya kegagalan di dialog bersifat silent.
+  Future<Failure?> addNote({required String title, String body = ''}) async {
+    final result = await ref.read(addNoteProvider)(title: title, body: body);
+    if (result.failure != null) return result.failure;
     ref.invalidateSelf();
+    return null;
   }
 
   /// Hapus catatan berdasarkan ID.
@@ -80,14 +93,11 @@ final noteDetailProvider = FutureProvider.family<Note?, int>((ref, id) async {
 }, retry: (retryCount, error) => null);
 
 /// Jumlah catatan yang belum tersinkron (untuk badge antrean sync).
-final dirtyCountProvider = FutureProvider<int>(
-  (ref) async {
-    final result = await ref.watch(noteRepositoryProvider).countDirty();
-    if (result.failure != null) throw result.failure!;
-    return result.count;
-  },
-  retry: (retryCount, error) => null,
-);
+final dirtyCountProvider = FutureProvider<int>((ref) async {
+  final result = await ref.watch(noteRepositoryProvider).countDirty();
+  if (result.failure != null) throw result.failure!;
+  return result.count;
+}, retry: (retryCount, error) => null);
 
 /// Notifier antrean sinkronisasi catatan dirty.
 ///
@@ -124,5 +134,6 @@ class SyncNotifier extends Notifier<AsyncValue<int>> {
   }
 }
 
-final syncProvider =
-    NotifierProvider<SyncNotifier, AsyncValue<int>>(SyncNotifier.new);
+final syncProvider = NotifierProvider<SyncNotifier, AsyncValue<int>>(
+  SyncNotifier.new,
+);

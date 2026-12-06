@@ -31,59 +31,59 @@ class ScreenshotBoundary extends SingleChildRenderObjectWidget {
 
 /// Seed demo: 5 catatan, 2 di antaranya dirty (mengambang di antrean sync).
 List<Note> seedDirtyNotes() => [
-      Note(
-        id: 1,
-        title: 'Belanja mingguan',
-        body: 'Susu, telur, roti, kopi',
-        updatedAt: DateTime(2026, 10, 23, 8, 12),
-        dirty: true,
-      ),
-      Note(
-        id: 2,
-        title: 'Ide praktikum week 5',
-        body: 'Offline notes dengan dirty flag & sync queue',
-        updatedAt: DateTime(2026, 10, 23, 8, 45),
-        dirty: true,
-      ),
-      Note(
-        id: 3,
-        title: 'Rencana belajar',
-        body: 'Riverpod: AsyncNotifier & provider family',
-        updatedAt: DateTime(2026, 10, 22, 19, 30),
-      ),
-      Note(
-        id: 4,
-        title: 'Tontonan akhir pekan',
-        updatedAt: DateTime(2026, 10, 22, 10, 5),
-      ),
-      Note(
-        id: 5,
-        title: 'Catatan rapat TI-3D',
-        body: 'Diskusi portofolio minggu depan',
-        updatedAt: DateTime(2026, 10, 21, 13, 0),
-      ),
-    ];
+  Note(
+    id: 1,
+    title: 'Belanja mingguan',
+    body: 'Susu, telur, roti, kopi',
+    updatedAt: DateTime(2026, 10, 23, 8, 12),
+    dirty: true,
+  ),
+  Note(
+    id: 2,
+    title: 'Ide praktikum week 5',
+    body: 'Offline notes dengan dirty flag & sync queue',
+    updatedAt: DateTime(2026, 10, 23, 8, 45),
+    dirty: true,
+  ),
+  Note(
+    id: 3,
+    title: 'Rencana belajar',
+    body: 'Riverpod: AsyncNotifier & provider family',
+    updatedAt: DateTime(2026, 10, 22, 19, 30),
+  ),
+  Note(
+    id: 4,
+    title: 'Tontonan akhir pekan',
+    updatedAt: DateTime(2026, 10, 22, 10, 5),
+  ),
+  Note(
+    id: 5,
+    title: 'Catatan rapat TI-3D',
+    body: 'Diskusi portofolio minggu depan',
+    updatedAt: DateTime(2026, 10, 21, 13, 0),
+  ),
+];
 
 /// Seed demo: semua catatan sudah tersinkron (dirty = false).
 List<Note> seedSyncedNotes() => [
-      for (final note in seedDirtyNotes())
-        Note(
-          id: note.id,
-          title: note.title,
-          body: note.body,
-          updatedAt: note.updatedAt,
-        ),
-    ];
+  for (final note in seedDirtyNotes())
+    Note(
+      id: note.id,
+      title: note.title,
+      body: note.body,
+      updatedAt: note.updatedAt,
+    ),
+];
 
 /// Seed cache posts (simulasi hasil fetch yang sudah tersimpan di cache).
 List<Post> seedPosts() => List.generate(
-      100,
-      (index) => Post(
-        id: index + 1,
-        title: 'Post #${index + 1}',
-        body: 'Tersimpan di tabel cached_posts',
-      ),
-    );
+  100,
+  (index) => Post(
+    id: index + 1,
+    title: 'Post #${index + 1}',
+    body: 'Tersimpan di tabel cached_posts',
+  ),
+);
 
 /// Fake forceOffline dengan nilai awal tetap (agar test deterministik).
 class _FixedForceOfflineNotifier extends ForceOfflineNotifier {
@@ -151,6 +151,7 @@ Future<void> captureApp(
   String filename,
   Widget app, {
   Duration? initialPump,
+  Future<void> Function(WidgetTester tester)? prepare,
 }) async {
   // Viewport ukuran HP portrait: logis 393x852, skala 2x agar tajam.
   tester.view.physicalSize = const Size(786, 1704);
@@ -164,6 +165,12 @@ Future<void> captureApp(
     await tester.pump(initialPump);
   } else {
     await tester.pumpAndSettle();
+  }
+
+  // Interaksi sebelum capture (mis. buka dialog, picu pesan validasi
+  // feat/notes-validation minggu 8). Opsional agar test lama tidak berubah.
+  if (prepare != null) {
+    await prepare(tester);
   }
 
   final boundary = tester.renderObject<RenderRepaintBoundary>(
@@ -201,8 +208,13 @@ Future<void> loadRealFonts() async {
   final flutterRoot = Platform.environment['FLUTTER_ROOT'];
   if (flutterRoot == null) return;
 
-  final fontDir =
-      p.join(flutterRoot, 'bin', 'cache', 'artifacts', 'material_fonts');
+  final fontDir = p.join(
+    flutterRoot,
+    'bin',
+    'cache',
+    'artifacts',
+    'material_fonts',
+  );
 
   const weights = [
     'roboto-regular.ttf',
@@ -237,8 +249,7 @@ void main() {
   // Muat font asli sebelum seluruh test screenshot.
   setUpAll(loadRealFonts);
 
-  testWidgets('screenshot: daftar catatan dengan badge dirty',
-      (tester) async {
+  testWidgets('screenshot: daftar catatan dengan badge dirty', (tester) async {
     await captureApp(
       tester,
       'notes_list_dirty.png',
@@ -286,10 +297,7 @@ void main() {
     await captureApp(
       tester,
       'note_detail.png',
-      buildScreenshotApp(
-        notes: seedDirtyNotes(),
-        initialLocation: '/note/1',
-      ),
+      buildScreenshotApp(notes: seedDirtyNotes(), initialLocation: '/note/1'),
     );
   });
 
@@ -323,5 +331,29 @@ void main() {
         initialLocation: '/settings',
       ),
     );
+  });
+
+  // PR feat/notes-validation (review minggu 8): bukti visual pesan
+  // validasi judul kosong. Dialog TETAP terbuka (perilaku baru) dan
+  // SnackBar menampilkan pesan dari ValidationFailure.
+  testWidgets('screenshot: validasi judul kosong pada dialog', (tester) async {
+    await captureApp(
+      tester,
+      'notes_validation_error.png',
+      buildScreenshotApp(notes: seedDirtyNotes()),
+      prepare: (tester) async {
+        // 1. Buka dialog tambah catatan.
+        await tester.tap(find.byTooltip('Tambah Catatan'));
+        await tester.pumpAndSettle();
+        // 2. Biarkan judul kosong, tekan Simpan → failure dari domain.
+        await tester.tap(find.text('Simpan'));
+        await tester.pump(); // jalankan async addNote (microtask)
+        await tester.pump(); // bangun SnackBar + mulai animasi masuk
+        await tester.pump(const Duration(milliseconds: 400)); // animasi selesai
+      },
+    );
+    // Drain timer auto-hide SnackBar (4 dtk) agar tidak "pending timer".
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
   });
 }

@@ -14,10 +14,12 @@ void main() {
     // Test Case 1: meneruskan daftar dari repository (success path)
     // -------------------------------------------------------------------------
     test('meneruskan daftar dari repository', () async {
-      final repo = FakeNoteRepository(items: [
-        Note(title: 'A', updatedAt: DateTime(2026, 9, 27)),
-        Note(title: 'B', updatedAt: DateTime(2026, 9, 28)),
-      ]);
+      final repo = FakeNoteRepository(
+        items: [
+          Note(title: 'A', updatedAt: DateTime(2026, 9, 27)),
+          Note(title: 'B', updatedAt: DateTime(2026, 9, 28)),
+        ],
+      );
 
       final result = await GetNotes(repo).call();
 

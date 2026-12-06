@@ -20,8 +20,9 @@ class SearchNotes {
   /// Query kosong mengembalikan seluruh catatan.
   Future<({List<Note> notes, Failure? failure})> call(String query) async {
     final result = await _repository.fetchNotes();
-    if (result.failure != null)
+    if (result.failure != null) {
       return (notes: const <Note>[], failure: result.failure);
+    }
 
     final filtered = result.notes
         .where((note) => note.title.toLowerCase().contains(query.toLowerCase()))

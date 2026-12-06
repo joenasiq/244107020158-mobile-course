@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../messaging/token_mask.dart';
 import '../providers/auth_provider.dart';
+import '../providers/push_providers.dart';
 import '../routes.dart';
 
 /// Halaman utama setelah login.
@@ -68,6 +70,13 @@ class HomePage extends ConsumerWidget {
           ),
           const SizedBox(height: 16),
 
+          // Halaman Debug token FCM (syarat codelab minggu 6: "tampilkan
+          // token di halaman Debug, terpotong 12 karakter pertama").
+          // Token penuh TIDAK pernah dirender — pemotongan dilakukan oleh
+          // maskFcmToken, dan test memastikan string penuh tidak muncul.
+          _FcmTokenCard(token: ref.watch(fcmTokenProvider)),
+          const SizedBox(height: 16),
+
           // Info keamanan.
           Card(
             color: theme.colorScheme.tertiaryContainer,
@@ -118,6 +127,64 @@ class HomePage extends ConsumerWidget {
             subtitle: 'Sabtu 25 Okt 2026, Lab Komputer Lt. 3',
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Kartu debug token FCM — nilai token tampil **terpotong** (12 karakter).
+///
+/// Ada dua keadaan yang sengaja dibedakan agar tester tidak tertipu:
+///  - token belum diterima → keterangan "(belum terdaftar …)";
+///  - token sudah ada → 12 karakter pertama + `…` via [maskFcmToken].
+class _FcmTokenCard extends StatelessWidget {
+  const _FcmTokenCard({required this.token});
+
+  final String? token;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      color: theme.colorScheme.surfaceContainerHighest,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.router_outlined,
+                  size: 18,
+                  color: theme.colorScheme.secondary,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Debug · Token FCM',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              maskFcmToken(token),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                fontFamily: 'monospace',
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Dipotong 12 karakter pertama — token penuh tidak pernah '
+              'tampil di UI, log, maupun screenshot.',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.outline,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -49,16 +49,12 @@ class NoteDetailPage extends ConsumerWidget {
               children: [
                 const Icon(Icons.error_outline, color: Colors.red, size: 48),
                 const SizedBox(height: 12),
-                Text(
-                  '$err',
-                  textAlign: TextAlign.center,
-                ),
+                Text('$err', textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 FilledButton.icon(
                   icon: const Icon(Icons.refresh),
                   label: const Text('Coba lagi'),
-                  onPressed: () =>
-                      ref.invalidate(noteDetailProvider(noteId)),
+                  onPressed: () => ref.invalidate(noteDetailProvider(noteId)),
                 ),
               ],
             ),
@@ -106,8 +102,7 @@ class NoteDetailPage extends ConsumerWidget {
                       const SizedBox(height: 12),
                       Text(
                         note.body.isEmpty ? 'Tanpa isi.' : note.body,
-                        style:
-                            theme.textTheme.bodyLarge?.copyWith(height: 1.5),
+                        style: theme.textTheme.bodyLarge?.copyWith(height: 1.5),
                       ),
                     ],
                   ),

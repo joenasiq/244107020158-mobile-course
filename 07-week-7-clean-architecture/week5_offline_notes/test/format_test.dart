@@ -17,8 +17,10 @@ void main() {
     // 2. Bulan pertama & terakhir dalam daftar
     test('memformat bulan Januari dan Desember', () {
       expect(formatNoteTime(DateTime(2026, 1, 5, 0, 7)), '5 Jan 2026, 00:07');
-      expect(formatNoteTime(DateTime(2025, 12, 31, 23, 59)),
-          '31 Des 2025, 23:59');
+      expect(
+        formatNoteTime(DateTime(2025, 12, 31, 23, 59)),
+        '31 Des 2025, 23:59',
+      );
     });
 
     // 3. Zero-padding jam dan menit (< 10)

@@ -5,11 +5,7 @@
 // bisa dibaca saat aplikasi offline. Tanpa to/fromJson di sini —
 // mapping tinggal di [PostModel] (layer data).
 class Post {
-  const Post({
-    required this.id,
-    required this.title,
-    this.body = '',
-  });
+  const Post({required this.id, required this.title, this.body = ''});
 
   final int id;
   final String title;
