@@ -1,0 +1,18 @@
+﻿Perbandingan SHA-256 file lib/ + test/ + integration_test/ + tool/ Week 12 terhadap Week 11.
+Tujuan: membuktikan 101 test lama dan file lib yang tidak disentuh memang identik.
+
+=== BERUBAH (hanya 3 file, semuanya disengaja) ===
+  lib\features\notes\presentation\pages\notes_page.dart
+  lib\features\notes\presentation\providers\notes_providers.dart
+  lib\features\notes\presentation\widgets\search_bar.dart
+
+=== BARU (6 file) ===
+  integration_test\app_test.dart
+  lib\core\note_validation.dart
+  test\note_validation_test.dart
+  test\features\notes\notes_notifier_test.dart
+  test\features\notes\notes_page_test.dart
+  tool\coverage_summary.dart
+
+=== JUMLAH ===
+Week 11: 52 file | Week 12: 58 file

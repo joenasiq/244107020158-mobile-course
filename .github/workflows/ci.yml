@@ -5,7 +5,7 @@
 # Lingkup: project yang jadi target review tengah semester —
 # week5_offline_notes hasil refactor minggu 7. Job sengaja satu dan
 # kecil: PR kotor harus ditolak MESIN sebelum dibaca manusia.
-# Bila minggu berikutnya (9/10) ingin ikut dikunci, tambahkan entri
+# Bila minggu berikutnya (11/12) ingin ikut dikunci, tambahkan entri
 # pada matriks `project` — tidak perlu job baru.
 name: ci
 
@@ -23,6 +23,7 @@ jobs:
         project:
           - 07-week-7-clean-architecture/week5_offline_notes
           - 11-week-11-performance-optimization/week5_offline_notes
+          - 12-week-12-testing-quality-assurance/week5_offline_notes
     defaults:
       run:
         working-directory: ${{ matrix.project }}

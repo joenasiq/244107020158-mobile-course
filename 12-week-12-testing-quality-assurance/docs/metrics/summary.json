@@ -1,0 +1,137 @@
+{
+  "generated_at": "2026-12-11T14:06:09.984822",
+  "before_runs": 3,
+  "after_runs": 3,
+  "before_runs_meta": [
+    {
+      "file": "before-run1.json",
+      "frame_count": 498,
+      "rss_delta_bytes": 21901312
+    },
+    {
+      "file": "before-run2.json",
+      "frame_count": 512,
+      "rss_delta_bytes": 35901440
+    },
+    {
+      "file": "before-run3.json",
+      "frame_count": 515,
+      "rss_delta_bytes": 36728832
+    }
+  ],
+  "after_runs_meta": [
+    {
+      "file": "after-run1.json",
+      "frame_count": 514,
+      "rss_delta_bytes": 37543936
+    },
+    {
+      "file": "after-run2.json",
+      "frame_count": 513,
+      "rss_delta_bytes": 37040128
+    },
+    {
+      "file": "after-run3.json",
+      "frame_count": 515,
+      "rss_delta_bytes": 38957056
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "frame_count",
+      "before_median": 512.0,
+      "after_median": 514.0,
+      "delta": 2.0,
+      "delta_percent": 0.390625,
+      "direction": "info"
+    },
+    {
+      "metric": "average_frame_build_time_millis",
+      "before_median": 0.665,
+      "after_median": 0.747,
+      "delta": 0.08199999999999996,
+      "delta_percent": 12.330827067669166,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "90th_percentile_frame_build_time_millis",
+      "before_median": 0.721,
+      "after_median": 0.798,
+      "delta": 0.07700000000000007,
+      "delta_percent": 10.679611650485448,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "99th_percentile_frame_build_time_millis",
+      "before_median": 6.528,
+      "after_median": 7.421,
+      "delta": 0.8930000000000007,
+      "delta_percent": 13.679534313725503,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "worst_frame_build_time_millis",
+      "before_median": 53.985,
+      "after_median": 71.173,
+      "delta": 17.188000000000002,
+      "delta_percent": 31.83847365008799,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "missed_frame_build_budget_count",
+      "before_median": 2.0,
+      "after_median": 2.0,
+      "delta": 0.0,
+      "delta_percent": 0.0,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "average_frame_rasterizer_time_millis",
+      "before_median": 6.186,
+      "after_median": 6.028,
+      "delta": -0.15800000000000036,
+      "delta_percent": -2.554154542515363,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "90th_percentile_frame_rasterizer_time_millis",
+      "before_median": 16.287,
+      "after_median": 16.263,
+      "delta": -0.023999999999997357,
+      "delta_percent": -0.14735678762201362,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "worst_frame_rasterizer_time_millis",
+      "before_median": 137.41,
+      "after_median": 94.222,
+      "delta": -43.188,
+      "delta_percent": -31.43002692671567,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "missed_frame_rasterizer_budget_count",
+      "before_median": 56.0,
+      "after_median": 59.0,
+      "delta": 3.0,
+      "delta_percent": 5.357142857142857,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "new_gen_gc_count",
+      "before_median": 38.0,
+      "after_median": 24.0,
+      "delta": -14.0,
+      "delta_percent": -36.84210526315789,
+      "direction": "lower_is_better"
+    },
+    {
+      "metric": "old_gen_gc_count",
+      "before_median": 8.0,
+      "after_median": 6.0,
+      "delta": -2.0,
+      "delta_percent": -25.0,
+      "direction": "lower_is_better"
+    }
+  ]
+}

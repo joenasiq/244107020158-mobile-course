@@ -1,0 +1,135 @@
+﻿=== flutter analyze ===
+Analyzing week5_offline_notes...                                
+No issues found! (ran in 5.0s)
+
+=== dart format --output=none --set-exit-if-changed . ===
+Formatted 59 files (0 changed) in 0.37 seconds.
+
+=== flutter test ===
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart
+00:00 +0: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö manajemen API key saveApiKey menyimpan key (di-trim)
+00:00 +1: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö manajemen API key hasApiKey true jika key tersedia
+00:00 +2: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö manajemen API key hasApiKey false jika key null
+00:00 +3: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö manajemen API key hasApiKey false jika key kosong
+00:00 +4: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö manajemen API key deleteApiKey menghapus key
+00:00 +5: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() melempar AiException jika API key belum diatur
+00:00 +6: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() melempar AiException jika prompt kosong
+00:00 +7: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() mengirim systemInstruction, prompt, dan config dengan benar
+00:00 +8: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() system prompt kosong tidak dikirim
+00:00 +9: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() HTTP 429 ΓåÆ pesan kuota yang ramah
+00:00 +10: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() HTTP 400 memakai pesan error dari API
+00:00 +11: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() HTTP 403 ΓåÆ pesan periksa API key
+00:00 +12: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() kandidat kosong ΓåÆ pesan ramah
+00:00 +13: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() finishReason SAFETY ΓåÆ pesan filter keamanan
+00:00 +14: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() SocketException ΓåÆ pesan koneksi
+00:00 +15: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() JSON rusak ΓåÆ pesan respons tidak terbaca
+00:00 +16: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() HTTP 404 ΓåÆ pesan model tidak ditemukan
+00:00 +17: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() HTTP 503 ΓåÆ pesan layanan gangguan
+00:00 +18: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() TimeoutException ΓåÆ pesan batas waktu
+00:00 +19: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() http.ClientException ΓåÆ pesan koneksi gagal
+00:00 +20: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() promptFeedback.blockReason ΓåÆ pesan pertanyaan diblokir
+00:00 +21: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiService ΓÇö ask() finishReason PROHIBITED_CONTENT ΓåÆ tetap pesan filter keamanan
+00:00 +22: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini ΓÇö regresi deprecation model default tidak boleh model yang sudah shutdown
+00:00 +23: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini ΓÇö regresi deprecation model default memakai string yang diverifikasi 6 Des 2026
+00:00 +24: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini ΓÇö regresi deprecation override model tetap mengirim nama yang diminta pemanggil
+00:00 +25: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest ΓÇö serialisasi JSON contents + role + parts
+00:00 +26: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest ΓÇö serialisasi JSON systemInstruction tanpa role
+00:00 +27: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest ΓÇö serialisasi JSON generationConfig hanya memuat field yang diisi
+00:00 +28: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest ΓÇö serialisasi JSON inlineData untuk gambar
+00:08 +29: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: tanpa API key ΓåÆ tampil ajakan membuka Pengaturan
+00:09 +30: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong ΓåÆ empty state + input
+00:10 +31: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_test.dart: ChatMessage ChatMessage user memiliki role user
+00:10 +32: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_test.dart: ChatMessage ChatMessage assistant memiliki role assistant
+00:10 +33: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +34: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +35: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +36: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +37: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +38: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +39: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +40: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +41: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +42: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +43: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +44: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +45: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +46: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +47: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +48: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +49: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +50: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +51: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +52: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +53: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +54: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +55: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan ΓåÆ bubble user + jawaban AI
+00:10 +56: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: gagal kirim ΓåÆ pesan error tampil
+00:11 +57: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: tombol "Coba lagi" tampil hanya pada error
+00:11 +58: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_notifier_test.dart: addNote menyimpan catatan lalu menyegarkan daftar
+00:11 +59: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +60: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +61: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +62: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +63: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +64: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +65: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:11 +66: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:11 +67: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: empty state tampil saat belum ada catatan
+00:12 +68: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: empty state tampil saat belum ada catatan
+00:12 +69: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: empty state tampil saat belum ada catatan
+00:12 +70: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: empty state tampil saat belum ada catatan
+00:13 +71: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:13 +72: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:13 +73: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:13 +74: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:14 +75: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:14 +76: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:14 +77: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:14 +78: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/note_test.dart: notesProvider dengan repository palsu provider mengembalikan data saat repository palsu sukses
+00:14 +79: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +80: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +81: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +82: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +83: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +84: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +85: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +86: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +87: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:14 +88: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: input valid menyimpan lalu menutup dialog
+00:15 +89: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: kegagalan simpan menampilkan pesan, dialog tetap terbuka
+00:15 +90: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: Coba lagi memulihkan halaman setelah error baca
+00:15 +91: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: hasil pencarian ikut segar setelah catatan ditambahkan
+00:15 +92: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/features/notes/notes_page_test.dart: mengetuk catatan membuka halaman detail
+00:16 +93: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/performance/profile_chart_test.dart: render grafik before-profile.png
+00:17 +94: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:17 +95: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:20 +96: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/performance/rebuild_probe_test.dart: SettingsPage tidak rebuild saat cache posts berubah
+00:20 +97: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +98: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +99: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +100: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +101: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +102: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +103: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +104: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:21 +105: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:22 +106: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:22 +107: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:22 +108: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:22 +109: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan semua tersinkron
+00:23 +110: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: state loading
+00:23 +111: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: state error
+00:23 +112: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: state empty
+00:23 +113: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: halaman detail catatan
+00:24 +114: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: antrean sync saat offline
+00:24 +115: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:24 +116: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema gelap + offline
+00:25 +117: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian dengan hasil
+00:25 +118: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian kosong (empty state)
+00:26 +119: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian query kosong (semua catatan)
+00:26 +120: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI empty state
+00:26 +121: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI dengan percakapan
+00:26 +122: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI tanpa API key
+00:27 +123: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan bagian API key AI
+00:27 +124: C:/Users/H P/mycodegue/S5/PemMob/12-week-12-testing-quality-assurance/week5_offline_notes/test/screenshot_test.dart: (tearDownAll)
+00:27 +124: All tests passed!
