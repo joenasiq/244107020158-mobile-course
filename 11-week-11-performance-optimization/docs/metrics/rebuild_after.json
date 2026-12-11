@@ -1,0 +1,10 @@
+{
+  "phase": "after",
+  "recorded_at": "2026-12-11T14:10:33.728571",
+  "probes": {
+    "settings_posts_refresh": 0,
+    "notes_force_offline": 0,
+    "chat_clear_messages": 0,
+    "router_recreated_on_theme_change": false
+  }
+}

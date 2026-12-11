@@ -96,18 +96,19 @@ Beri 3 temuan + level blocker/saran + alasan.
 
 Tiga temuan yang dijawab (simulasi) dan keputusannya ada di `ai-log.md` §6.3
 dan `docs/ai_output.md`: 2 diterima (#2 null-safety `toLowerCase`, #3 widget
+
 > 40 baris), 1 ditolak (#1 pindahkan `SearchNotes` ke presentation —
-melanggar dependency rule).
+> melanggar dependency rule).
 
 ## Yang saya ubah pada prompt setelah melihat hasilnya
 
-| # | Perubahan | Sebab |
-|---|---|---|
-| 1 | Menempelkan **kontrak repository + entity** apa adanya, bukan mendeskripsikannya | Tanpa itu AI mengarang nama method (`controller.searchFuzzy()` adalah pola halusinasi #1 codelab). Ini juga yang diminta codelab: "Tempel potongan kode relevan, bukan screenshot kabur." |
-| 2 | Menyebut **versi package** (`flutter_riverpod ^3.4.3`) | Menutup pola halusinasi #2 (API v1 dipakai di pubspec v3). Riverpod 3 memindahkan `StateProvider` ke `legacy.dart` — tanpa versi, AI akan memakai pola lama. |
-| 3 | Menuliskan yang **TIDAK boleh diubah** (struktur 3 layer, kontrak, tema) | Prompt kabur menghasilkan kode kabur; codelab: "Sebutkan yang TIDAK boleh diubah." |
-| 4 | Meminta **2** test case, bukan "test secukupnya" | Yang datang memang 2 test — dan keduanya hijau meski logikanya salah. Dari sini belajar: jumlah test tidak mengukur kualitas; test yang membuktikan bug harus ditulis oleh saya, bukan diminta dari AI (`ai-log.md` §4.3). |
-| 5 | Batas "maks 80 baris" seharusnya dinyatakan **per file**, bukan per fitur | Batas total tidak bisa diperiksa: hasil nyata ≈201 baris tersebar di 4 file, dan §5.4 melaporkan "~65 baris ✅" yang salah. Lihat `ai-log.md` §9 (Addendum A.7). |
+| #   | Perubahan                                                                        | Sebab                                                                                                                                                                                                                      |
+| --- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Menempelkan **kontrak repository + entity** apa adanya, bukan mendeskripsikannya | Tanpa itu AI mengarang nama method (`controller.searchFuzzy()` adalah pola halusinasi #1 codelab). Ini juga yang diminta codelab: "Tempel potongan kode relevan, bukan screenshot kabur."                                  |
+| 2   | Menyebut **versi package** (`flutter_riverpod ^3.4.3`)                           | Menutup pola halusinasi #2 (API v1 dipakai di pubspec v3). Riverpod 3 memindahkan `StateProvider` ke `legacy.dart` — tanpa versi, AI akan memakai pola lama.                                                               |
+| 3   | Menuliskan yang **TIDAK boleh diubah** (struktur 3 layer, kontrak, tema)         | Prompt kabur menghasilkan kode kabur; codelab: "Sebutkan yang TIDAK boleh diubah."                                                                                                                                         |
+| 4   | Meminta **2** test case, bukan "test secukupnya"                                 | Yang datang memang 2 test — dan keduanya hijau meski logikanya salah. Dari sini belajar: jumlah test tidak mengukur kualitas; test yang membuktikan bug harus ditulis oleh saya, bukan diminta dari AI (`ai-log.md` §4.3). |
+| 5   | Batas "maks 80 baris" seharusnya dinyatakan **per file**, bukan per fitur        | Batas total tidak bisa diperiksa: hasil nyata ≈201 baris tersebar di 4 file, dan §5.4 melaporkan "~65 baris ✅" yang salah. Lihat `ai-log.md` §9 (Addendum A.7).                                                           |
 
 ## Privasi: apa yang sengaja TIDAK dikirim ke AI
 
@@ -138,14 +139,3 @@ rg -n "Dio\(|openDatabase|getDatabasesPath|FlutterSecureStorage|SharedPreference
 rg -n "import 'package:flutter" lib/features/notes/presentation           # -> 8 (kontrol positif)
 rg -l "import 'package:(sqflite|dio|shared_preferences|firebase)" lib     # -> 5 file, semua di data/
 ```
-
-## Bukti Chat
-
-> _Paste screenshot percakapan AI (ChatGPT / Claude / Gemini) di sini._
-
-**(Belum diisi — milik pemilik portofolio.)** Karena output minggu ini
-simulasi, tidak ada transkrip yang bisa ditempel. Mengarang tangkapan layar
-percakapan yang tidak terjadi lebih buruk daripada membiarkan bagian ini
-kosong: itu memalsukan bukti, sedangkan seluruh nilai minggu ini ada pada
-bukti verifikasi. Yang bisa diisi setelahnya: prompt di atas bila benar-benar
-dijalankan ke assistant, beserta output mentahnya.
