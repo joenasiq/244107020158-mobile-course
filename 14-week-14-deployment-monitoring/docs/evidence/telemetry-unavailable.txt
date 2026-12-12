@@ -1,0 +1,12 @@
+﻿=== Aplikasi start TANPA google-services.json ===
+Waktu: 2026-12-12 18:25
+Perintah: adb logcat -d | filter 'Firebase|telemetry|FATAL'
+
+12-12 18:24:55.238  3924  3924 W FirebaseApp: Default FirebaseApp failed to initialize because no default options were found. This usually means that com.google.gms:google-services was not applied to your gradle project.
+12-12 18:24:55.238  3924  3924 I FirebaseInitProvider: FirebaseApp initialization unsuccessful
+12-12 18:24:56.562  3924  3961 E FA      : Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+12-12 18:24:57.690  1207  1223 E FA-SVC  : Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+12-12 18:24:57.701  3924  3924 I flutter : Firebase tidak tersedia; telemetry dimatikan: PlatformException(Exception, java.lang.Exception: Failed to load FirebaseOptions from resource. Check that you have defined values.xml correctly., Cause: null, Stacktrace: java.lang.Exception: Failed to load FirebaseOptions from resource. Check that you have defined values.xml correctly.
+
+=== Proses masih hidup setelah 8 detik? ===
+pidof = 3924

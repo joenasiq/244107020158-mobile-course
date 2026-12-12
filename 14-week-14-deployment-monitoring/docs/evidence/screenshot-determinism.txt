@@ -1,0 +1,19 @@
+﻿=== Apakah screenshot Pengaturan deterministik? ===
+Waktu: 2026-12-12 18:32
+
+SEBELUM perbaikan (dua run berturut-turut, test yang sama):
+  BERUBAH: settings_ai_key.png
+  BERUBAH: settings_dark.png
+  BERUBAH: settings_light.png
+Penyebab: MyApp.initState -> markOpenedNow() -> FakePrefsRepository
+mengisi lastOpened dengan DateTime.now(), sehingga jam ikut tercetak.
+
+SESUDAH perbaikan (_FrozenClockPrefsRepository): dua run lagi.
+
+00:07 +16: All tests passed!
+00:06 +16: All tests passed!
+  sama   : settings_ai_key.png (39B0D2395D67C29E1EC3678CDE749B62353A9C34B244E75E71F3B737435EDD16)
+  sama   : settings_dark.png (52C5B709B51599C1164C452227A73C16B768F8D7852CA4F2861193889EB8F8B1)
+  sama   : settings_light.png (2D66521BCBA891FD530750E0B2F905CC3038397EF3EBBA854169DD50BCAF435E)
+
+Jumlah berkas berubah antar dua run: 0

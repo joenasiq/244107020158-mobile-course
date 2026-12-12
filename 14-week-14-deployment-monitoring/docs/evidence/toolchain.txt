@@ -1,0 +1,27 @@
+﻿=== Toolchain & prasyarat distribusi (apa adanya) ===
+Waktu: 2026-12-12 18:40
+
+### Flutter
+Flutter 3.47.4 ΓÇó channel stable ΓÇó https://github.com/flutter/flutter.git
+Framework ΓÇó revision 9584c6713b (3 months ago) ΓÇó 2026-09-10 15:25:10 -0700
+Engine ΓÇó hash 0e228ec8c8d2abc9fcf1d053e8a40665bb859ec7 (revision 06a2e2a110) (3 months ago) ΓÇó 2026-09-03 16:07:13.000Z
+Tools ΓÇó Dart 3.13.3 ΓÇó DevTools 2.60.0
+
+### Java
+java: java version "24.0.2" 2025-07-15 | Java(TM) SE Runtime Environment (build 24.0.2+12-54) | Java HotSpot(TM) 64-Bit Server VM (build 24.0.2+12-54, mixed mode, sharing)
+
+### Node & Firebase CLI
+node: v18.8.0
+npm : 8.18.0
+firebase-tools terpasang: 13.35.1
+firebase CLI BERJALAN? TIDAK.
+  Error [ERR_REQUIRE_ESM]: require() of ES Module ...universal-analytics\node_modules\uuid\dist-node\index.js not supported
+  Penyebab: firebase-tools 13.35.1 butuh Node >= 20 (require(ESM)); mesin ini Node 18.8.0.
+
+### Firebase config
+google-services.json di project minggu 14: TIDAK ADA
+sesi firebase login: TIDAK ADA (C:\Users\H P\.config\configstore\firebase-tools.json tidak ditemukan)
+
+### Android SDK tools
+build-tools: 36.0.0
+adb: Android Debug Bridge version 1.0.41

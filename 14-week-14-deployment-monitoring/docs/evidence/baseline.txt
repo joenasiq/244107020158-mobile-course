@@ -1,0 +1,13 @@
+﻿=== Fase 1: baseline & salin (minggu 13 -> 14) ===
+Waktu: 2026-12-12 17:52
+
+Sumber : 13-week-13-ci-cd-automation/week5_offline_notes
+Tujuan : 14-week-14-deployment-monitoring/week5_offline_notes
+File disalin: 206 (0 beda hash, 0 file hanya di salah satu sisi)
+Dikecualikan: build/, .dart_tool/, coverage/
+docs/metrics disalin terpisah: 13 file (dibutuhkan test grafik)
+
+=== Gate di lokasi baru ===
+flutter analyze --fatal-infos -> No issues found! (ran in 17.2s)
+dart format --output=none --set-exit-if-changed . -> Formatted 59 files (0 changed) in 0.60 seconds
+flutter test -> 01:06 +124: All tests passed!

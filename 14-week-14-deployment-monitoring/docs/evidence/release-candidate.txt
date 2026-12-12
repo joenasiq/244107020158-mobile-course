@@ -1,0 +1,49 @@
+=== Kandidat rilis beta minggu 14 (build lokal) ===
+Waktu: 2026-12-12 18:16
+Perintah: flutter build appbundle --release ; flutter build apk --release
+
+CATATAN PENTING TENTANG ASAL BUILD
+Build ini dibuat dari WORKING TREE, bukan dari commit yang sudah ada.
+Saat build, HEAD = e3628d3 (commit minggu 13) dan perubahan minggu 14
+belum di-commit. Artinya: hash di bawah TIDAK bisa direproduksi dari
+commit mana pun sampai pemilik repo meng-commit perubahan ini, dan
+setelah di-commit hash-nya akan berbeda lagi (build tidak
+bit-reproducible). Yang bisa dibuktikan ulang: versi, tanda tangan,
+dan isi kode pada commit tersebut.
+
+Signing: android/key.properties ADA -> keystore beta (CN=Week14 Beta)
+Bukan debug signing. Keystore: %USERPROFILE%\.android\keys\week14-beta.jks
+(disimpan di luar repository, tidak di-commit).
+
+=== Artefak final (yang dipakai untuk uji perangkat) ===
+app-release.apk | 55.415.210 B | 8369B7F33F21D073FD5460CE69478E27FDDD8ECE71AD8FF82576DAAB3C48C486
+app-release.aab | 55.114.937 B | 99BFF5EED4A5C3E2B539A390C1B88D288D36D5CA5C42E6AD555C7E30BD6B1D14
+
+=== Artefak build sebelumnya (SUPERSEDED, bukan yang diuji) ===
+Build 18:11 dilakukan sebelum flag TELEMETRY_SELF_TEST ditambahkan ke
+main.dart, sehingga tidak mewakili kode final. Disimpan di sini supaya
+perbedaan hash tidak terlihat seperti kesalahan pencatatan:
+app-release.apk | 55.415.210 B | A08229EC720E690B20CF552ED0D6A4E4598ED6D29C47E3E6632CCAEFA365124B
+app-release.aab | 55.114.952 B | F930BD6C9A47AE2BFD48EF0E6D4EDFC27CCDF5C81BA52F033B9B859B2399C18F
+
+=== Verifikasi versi (aapt2 dump badging, APK final) ===
+package: name='com.example.week5_offline_notes' versionCode='14' versionName='1.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+
+=== Verifikasi tanda tangan (apksigner verify --print-certs, APK final) ===
+Signer #1 certificate DN: CN=Week14 Beta, OU=Pemrograman Mobile, O=Polinema, L=Malang, ST=Jawa Timur, C=ID
+Signer #1 certificate SHA-256 digest: 8ba3835ac31e7410a1d593620c2c844d242c8458634dfe65a02a53b2d0c63b70
+
+=== Verifikasi tanda tangan (keytool -printcert -jarfile, AAB final) ===
+Owner: CN=Week14 Beta, OU=Pemrograman Mobile, O=Polinema, L=Malang, ST=Jawa Timur, C=ID
+SHA256: 8B:A3:83:5A:C3:1E:74:10:A1:D5:93:62:0C:2C:84:4D:24:2C:84:58:63:4D:FE:65:A0:2A:53:B2:D0:C6:3B:70
+
+Kedua sidik jari (APK dan AAB) sama, sesuai harapan: keduanya
+ditandatangani kunci yang sama.
+
+=== Yang TIDAK dibuktikan di sini ===
+- AAB ini belum diunggah ke Firebase App Distribution (menunggu
+  google-services.json + firebase login dari pemilik repo).
+- Hash ini tidak bisa dibandingkan dengan hash artefak CI: CI membangun
+  dari commit dan memakai debug signing (tanpa secret), jadi artefaknya
+  memang berbeda. Artefak CI hanya bukti "build release berhasil di
+  lingkungan bersih", bukan artefak distribusi.

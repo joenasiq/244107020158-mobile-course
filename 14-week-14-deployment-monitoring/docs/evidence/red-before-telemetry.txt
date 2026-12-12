@@ -1,0 +1,112 @@
+﻿CATATAN: garis kotak (karakter box-drawing) dari keluaran asli dibuang
+karena tersimpan dengan codepage yang salah menjadi mojibake. Isi pesan,
+nama test, Expected/Actual, dan stack trace TIDAK diubah sama sekali.
+
+=== Kontrol negatif: mutasi sengaja (parameter ekstra) ===
+Mutasi: logEvent mengirim 'note_title' tambahan.
+Harapan: test batas data GAGAL. Kalau lolos, test tidak menjaga apa pun.
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart
+00:00 +0: menyimpan catatan mengirim tepat satu event note_saved
+The following TestFailure was thrown running a test:
+Expected: {'screen_name': 'notes'}
+  Actual: {'screen_name': 'notes', 'note_title': 'MUTASI_UJI'}
+   Which: has different length and has extra map key 'note_title'
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart:109:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+This was caught by the test expectation on the following line:
+  file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart line 109
+The test description was:
+  menyimpan catatan mengirim tepat satu event note_saved
+00:01 +0 -1: menyimpan catatan mengirim tepat satu event note_saved [E]
+  Test failed. See exception logs above.
+  The test description was: menyimpan catatan mengirim tepat satu event note_saved
+00:01 +0 -1: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+The following TestFailure was thrown running a test:
+Expected: ['screen_name']
+  Actual: _CompactIterableImmutable<String>:['screen_name', 'note_title']
+   Which: at location [1] is _CompactIterableImmutable<String>:['screen_name', 'note_title'] which
+longer than expected
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart:132:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+This was caught by the test expectation on the following line:
+  file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart line 132
+The test description was:
+  judul dan isi catatan TIDAK ikut terkirim ke telemetry
+00:02 +0 -2: judul dan isi catatan TIDAK ikut terkirim ke telemetry [E]
+  Test failed. See exception logs above.
+  The test description was: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+00:02 +0 -2: penyimpanan gagal tidak menghasilkan event apa pun
+00:02 +1 -2: NoopTelemetry tidak melempar dan tidak mengirim apa pun
+00:02 +2 -2: provider default adalah NoopTelemetry
+00:02 +3 -2: recordError meneruskan flag fatal dan reason
+00:02 +4 -2: Some tests failed.
+Failing tests:
+  C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+  C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+=== Mutasi 2: mengirim judul ASLI catatan (_titleController.text) ===
+Harapan: assertion 'judul bocor' GAGAL.
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart
+00:00 +0: menyimpan catatan mengirim tepat satu event note_saved
+The following TestFailure was thrown running a test:
+Expected: {'screen_name': 'notes'}
+  Actual: {'screen_name': 'notes', 'note_title': 'Rapat tim'}
+   Which: has different length and has extra map key 'note_title'
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart:109:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+This was caught by the test expectation on the following line:
+  file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart line 109
+The test description was:
+  menyimpan catatan mengirim tepat satu event note_saved
+00:01 +0 -1: menyimpan catatan mengirim tepat satu event note_saved [E]
+  Test failed. See exception logs above.
+  The test description was: menyimpan catatan mengirim tepat satu event note_saved
+00:01 +0 -1: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+judul bocor: {screen_name: notes, note_title: RahasiaPasienA}
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart:129:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+This was caught by the test expectation on the following line:
+  file:///C:/Users/H%20P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart line 129
+The test description was:
+  judul dan isi catatan TIDAK ikut terkirim ke telemetry
+00:01 +0 -2: judul dan isi catatan TIDAK ikut terkirim ke telemetry [E]
+  Test failed. See exception logs above.
+  The test description was: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+00:01 +0 -2: penyimpanan gagal tidak menghasilkan event apa pun
+00:02 +1 -2: NoopTelemetry tidak melempar dan tidak mengirim apa pun
+00:02 +2 -2: provider default adalah NoopTelemetry
+00:02 +3 -2: recordError meneruskan flag fatal dan reason
+00:02 +4 -2: Some tests failed.
+Failing tests:
+  C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+  C:/Users/H P/mycodegue/S5/PemMob/14-week-14-deployment-monitoring/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved

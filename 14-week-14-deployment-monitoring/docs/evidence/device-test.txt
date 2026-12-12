@@ -1,0 +1,35 @@
+﻿=== Uji pada perangkat (emulator) ===
+Waktu: 2026-12-12 18:24
+
+JENIS PERANGKAT: EMULATOR, bukan HP fisik.
+  ro.product.model        : sdk_gphone64_x86_64
+  ro.product.manufacturer : Google
+  ro.build.version.release: 13 (API 33)
+  ro.kernel.qemu          : 1  <- penanda emulator
+  AVD                     : Pixel_7
+
+APK yang dipasang: build/app/outputs/flutter-apk/app-release.apk
+  sha256 8369B7F33F21D073FD5460CE69478E27FDDD8ECE71AD8FF82576DAAB3C48C486
+  (hash sama dengan artefak final di docs/evidence/release-candidate.txt)
+
+Bukti bahwa yang diuji memang artefak itu (bukan build lain):
+  adb pull /data/app/.../base.apk -> 55.415.210 byte
+  sha256 base.apk dari perangkat = 8369B7F33F21D073FD5460CE69478E27FDDD8ECE71AD8FF82576DAAB3C48C486
+  sha256 app-release.apk lokal  = 8369B7F33F21D073FD5460CE69478E27FDDD8ECE71AD8FF82576DAAB3C48C486
+  -> identik byte demi byte.
+
+=== Paket terpasang (adb shell dumpsys package) ===
+versionCode=14 minSdk=24 targetSdk=36
+versionName=1.2.0
+firstInstallTime=2026-12-12 18:17:05
+lastUpdateTime=2026-12-12 18:17:05
+
+=== Alur utama yang dijalankan manual lewat adb ===
+1. Aplikasi dibuka (MainActivity menjadi topResumedActivity) -> screenshots/w14-01-beranda.png
+2. FAB + ditekan, dialog Catatan baru terbuka -> w14-02-dialog.png
+3. Judul 'Rapat tim pagi' + isi 'Agenda tiga poin' diisi -> w14-03-terisi.png
+4. Simpan: dialog tutup, catatan muncul di daftar, banner '1 catatan belum tersinkron' -> w14-04-tersimpan.png
+5. Pencarian 'rapat' menyaring daftar -> w14-05-cari.png
+6. Tab Chat AI: empty state 'API key belum diatur' -> w14-06-chat.png
+7. Tab Pengaturan: preferensi + Info -> w14-07-pengaturan.png
+8. Mode Gelap diaktifkan: tema berubah tanpa restart -> w14-08-mode-gelap.png

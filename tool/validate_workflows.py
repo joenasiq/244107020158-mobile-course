@@ -20,8 +20,18 @@ import yaml
 
 WORKFLOW_DIR = pathlib.Path(".github/workflows")
 
-# Job yang dikenal berisi langkah build Android untuk project minggu 13.
-WEEK13_PROJECT = "13-week-13-ci-cd-automation/week5_offline_notes"
+# Prefiks project yang boleh muncul di `path` artefak, PER WORKFLOW.
+#
+# Sebelumnya ini satu konstanta (`WEEK13_PROJECT`). Minggu 14 menambah
+# workflow kedua yang membangun project lain, jadi pemeriksaan yang
+# di-hardcode akan menolak workflow baru itu secara salah. Pemetaan ini
+# membuat aturannya tetap ketat: setiap workflow hanya boleh mengunggah
+# artefak dari project miliknya sendiri, sehingga artefak minggu 13 dan
+# minggu 14 tidak bisa tertukar tanpa ketahuan.
+PROJECT_PREFIXES: dict[str, tuple[str, ...]] = {
+    "flutter-ci.yml": ("13-week-13-ci-cd-automation/week5_offline_notes",),
+    "beta-release.yml": ("14-week-14-deployment-monitoring/week5_offline_notes",),
+}
 
 errors: list[str] = []
 notes: list[str] = []
@@ -119,18 +129,50 @@ def check(path: pathlib.Path) -> None:
                         f"{path.name}: job `{job_id}` step {index} "
                         f"tanpa `if-no-files-found: error`"
                     )
+                allowed = PROJECT_PREFIXES.get(path.name)
+                if allowed is None:
+                    # Workflow yang mengunggah artefak WAJIB terdaftar di
+                    # PROJECT_PREFIXES. Tanpa entri, prefiksnya tidak bisa
+                    # diperiksa dan kesalahan path lolos diam-diam.
+                    errors.append(
+                        f"{path.name}: mengunggah artefak tetapi belum "
+                        f"terdaftar di PROJECT_PREFIXES"
+                    )
+                    continue
                 paths = with_block.get("path", "")
                 if isinstance(paths, str):
                     for line in paths.strip().splitlines():
                         candidate = line.strip()
                         if not candidate:
                             continue
-                        if not candidate.startswith(WEEK13_PROJECT):
+                        if not candidate.startswith(allowed):
                             errors.append(
                                 f"{path.name}: job `{job_id}` path artefak "
-                                f"`{candidate}` tidak diawali `{WEEK13_PROJECT}` "
-                                f"(path relatif ke root repo)"
+                                f"`{candidate}` tidak diawali salah satu dari "
+                                f"{allowed} (path relatif ke root repo)"
                             )
+        # `working-directory` yang ditulis literal harus benar-benar ada.
+        # Nilai bertemplat (`${{ matrix.project }}`) dilewati: isinya baru
+        # diketahui saat run, dan memeriksanya di sini akan salah alarm.
+        defaults = job.get("defaults") or {}
+        run_defaults = defaults.get("run") or {}
+        literal_dirs = []
+        wd = run_defaults.get("working-directory")
+        if isinstance(wd, str):
+            literal_dirs.append(wd)
+        for step in steps:
+            if isinstance(step, dict) and isinstance(
+                step.get("working-directory"), str
+            ):
+                literal_dirs.append(step["working-directory"])
+        for literal in literal_dirs:
+            if "${{" in literal:
+                continue
+            if not pathlib.Path(literal).is_dir():
+                errors.append(
+                    f"{path.name}: job `{job_id}` working-directory "
+                    f"`{literal}` tidak ada di disk"
+                )
     notes.append(f"{path.name}: OK ({len(jobs)} job)")
 
 

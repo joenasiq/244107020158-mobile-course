@@ -1,0 +1,42 @@
+﻿# Manifest tangkapan layar — Minggu 14
+
+Dibuat: 2026-12-12 18:45
+
+Semua berkas di folder ini adalah PNG sungguhan yang bisa dibaca mesin.
+Dimensi dan SHA-256 diambil dari berkas, bukan diketik manual.
+
+## Tangkapan dari emulator (bukti uji perangkat)
+
+| Berkas | Dimensi | Ukuran (B) | SHA-256 |
+|---|---|---:|---|
+| `w14-01-beranda.png` | 1080 x 2400 | 78135 | `54c6bc1ef44941b5b1475abdb89bf10aaea265ab0593dab7e9dfee4fb8611bdf` |
+| `w14-02-dialog.png` | 1080 x 2400 | 140761 | `b678efa611970791fb21a25ea5d36325c88adad2d10c3d018203e2f17e26ef78` |
+| `w14-03-terisi.png` | 1080 x 2400 | 142074 | `302daf48abe7e14fc9716c108858dddb1125ca655f0112e945969d344bc790e0` |
+| `w14-04-tersimpan.png` | 1080 x 2400 | 89793 | `d354d6a540d60c564c1e5fe4a231c17042937579207c17e52170d70b01691890` |
+| `w14-05-cari.png` | 1080 x 2400 | 86505 | `700581304aa586c52a8e40b0a8ee2895c21ecbd120e46e1fe87dccbc0384accd` |
+| `w14-06-chat.png` | 1080 x 2400 | 79869 | `60fc3963af044c392b130d7da1f616de552ddb29034da24134cd7720bbf4cbdf` |
+| `w14-07-pengaturan.png` | 1080 x 2400 | 242225 | `fc75814887a18e26b2f33230eaf5e35a1ebba13e2e35c2aad27b8c454622a1e2` |
+| `w14-08-mode-gelap.png` | 1080 x 2400 | 238776 | `faeae69e7dc3c53a1567f16af0d9a0fb4fd0130b11e7f23c3a058e9a20813706` |
+
+## Tangkapan dari widget test (dihasilkan ulang tiap `flutter test`)
+
+| Berkas | Dimensi | Ukuran (B) | SHA-256 |
+|---|---|---:|---|
+| `after-profile.png` | 2400 x 1400 | 56451 | `335079ff6028ea27155e35651f75db5bd760da6e41ef14e9ee88b23e05fc8db6` |
+| `before-profile.png` | 2400 x 1400 | 74309 | `83f8c44fafb49b0f0f6dad97ed1477497eae53a2cbcac440328bf36cd84945e0` |
+| `chat_conversation.png` | 786 x 1704 | 64329 | `353dff4c9635d2a6d1472da925b8144d043e54a945df0b74ab5f3909f4e53d38` |
+| `chat_empty.png` | 786 x 1704 | 38930 | `6ea8e132728cbc1ff4740c34bf56fcb3d018918d7800134325263d4b377fc962` |
+| `chat_no_api_key.png` | 786 x 1704 | 41208 | `617ca9aee8e79808d48d6370a436b2258aca33bd49d4d4e7a2bb4a05eab0aca2` |
+| `note_detail.png` | 786 x 1704 | 30880 | `3011f16899587ecb16dcbdd725550fe2c543e34d92f0cc1a5b7e803c813c4354` |
+| `notes_empty.png` | 786 x 1704 | 41331 | `60030c107f517f15be50d0c6e60ee09a43046bfe2433b7c059e9cf1ae00543ac` |
+| `notes_error.png` | 786 x 1704 | 42723 | `ead110547edb86ee7ee59f53546b32c42c4a02a39b25d2715ba522a029b5eaee` |
+| `notes_list_dirty.png` | 786 x 1704 | 96901 | `af24aa58f3f830b736626b225dc7d1bca22cd1ac5a60e7132702ef16765e76b0` |
+| `notes_list_synced.png` | 786 x 1704 | 92524 | `67be961eeda4b81c8ec9fadad0e25a9e576fc0ad2728f326ed5bd4e66c4ab9e1` |
+| `notes_loading.png` | 786 x 1704 | 28748 | `55d27f0cb4fe620fad5d3f76013cafa8375443b392e6c46ed0378196442b0f50` |
+| `offline_queue.png` | 786 x 1704 | 98847 | `ba5607d1ac7f05f8bf822fcd3747e969f6b6c26972ce6caa4ee7f0aa9d5ff1dc` |
+| `search_all.png` | 786 x 1704 | 96901 | `af24aa58f3f830b736626b225dc7d1bca22cd1ac5a60e7132702ef16765e76b0` |
+| `search_empty.png` | 786 x 1704 | 46248 | `8e3a978955c28e17aaba7f0c276f9a3c4735ffe272fd773f52a84398411e77c0` |
+| `search_results.png` | 786 x 1704 | 49239 | `1be0c103c4f8db1333f5efc043aa4d633344cfea81a416429ce7ecaf260e9555` |
+| `settings_ai_key.png` | 786 x 1704 | 134511 | `39b0d2395d67c29e1ec3678cde749b62353a9c34b244e75e71f3b737435edd16` |
+| `settings_dark.png` | 786 x 1704 | 128659 | `52c5b709b51599c1164c452227a73c16b768f8d7852ca4f2861193889eb8f8b1` |
+| `settings_light.png` | 786 x 1704 | 129121 | `2d66521bcba891fd530750e0b2f905cc3038397ef3ebba854169dd50bcaf435e` |

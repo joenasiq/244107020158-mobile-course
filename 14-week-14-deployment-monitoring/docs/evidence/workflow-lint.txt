@@ -1,0 +1,57 @@
+﻿=== Validasi struktur workflow (tanpa jaringan) ===
+Waktu: 2026-12-12 18:09
+Perintah: python tool/validate_workflows.py
+
+  catatan: beta-release.yml: OK (2 job)
+  catatan: ci.yml: OK (1 job)
+  catatan: flutter-ci.yml: OK (2 job)
+
+3 workflow valid secara struktur.
+exit=0
+
+=== KONTROL NEGATIF 1: path artefak sengaja diarahkan ke folder minggu 13 ===
+Harapan: validator MENOLAK (exit 1). Kalau lolos, pemeriksaan prefiks tidak menjaga apa pun.
+
+python :   GAGAL  : beta-release.yml: job `build-aab` path artefak 
+`13-week-13-ci-cd-automation/week5_offline_notes/build/app/outputs/bundle/release/app-release.aab` tidak diawali salah 
+satu dari ('14-week-14-deployment-monitoring/week5_offline_notes',) (path relatif ke root repo)
+At line:1 char:454
++ ... d -Encoding utf8 $log; python tool\validate_workflows.py 2>&1 | Out-F ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  GAGAL  : beta...f ke root repo):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  catatan: beta-release.yml: OK (2 job)
+  catatan: ci.yml: OK (1 job)
+
+1 pelanggaran ditemukan.
+  catatan: flutter-ci.yml: OK (2 job)
+exit=1
+
+=== KONTROL NEGATIF 2: working-directory sengaja salah ketik (path tidak ada) ===
+Harapan: validator MENOLAK (exit 1) dan menyebut path yang tidak ada.
+
+  catatan: beta-release.yml: OK (2 job)
+  catatan: ci.yml: OK (1 job)
+  catatan: flutter-ci.yml: OK (2 job)
+python :   GAGAL  : beta-release.yml: job `verify` working-directory 
+`14-week-14-deployment-monitoring/week5_offline_notes_typo` tidak ada di disk
+At line:1 char:435
++ ... d -Encoding utf8 $log; python tool\validate_workflows.py 2>&1 | Out-F ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  GAGAL  : beta...dak ada di disk:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  GAGAL  : beta-release.yml: job `build-aab` working-directory 
+`14-week-14-deployment-monitoring/week5_offline_notes_typo` tidak ada di disk
+
+2 pelanggaran ditemukan.
+exit=1
+
+=== Setelah mutasi dikembalikan: validator harus lolos lagi ===
+  catatan: beta-release.yml: OK (2 job)
+  catatan: ci.yml: OK (1 job)
+  catatan: flutter-ci.yml: OK (2 job)
+
+3 workflow valid secara struktur.
+exit=0

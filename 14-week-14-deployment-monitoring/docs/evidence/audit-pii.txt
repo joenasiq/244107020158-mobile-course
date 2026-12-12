@@ -1,0 +1,66 @@
+﻿=== Audit: apakah ada data pribadi di jalur telemetry? ===
+Waktu: 2026-12-12 18:47
+Perintah dijalankan di: 14-week-14-deployment-monitoring/week5_offline_notes
+
+ATURAN: setiap "0 hasil" disertai KONTROL POSITIF, yaitu pola yang dijamin
+ada, untuk membuktikan grep-nya benar-benar bekerja dan tidak salah pola.
+
+--- 1. Semua panggilan logEvent di lib/ (siapa yang mengirim event) ---
+lib\core\telemetry.dart:45:  Future<void> logEvent(String name, [Map<String, Object>? parameters]);
+lib\core\telemetry.dart:64:  Future<void> logEvent(String name, [Map<String, Object>? parameters]) async {
+lib\core\telemetry.dart:88:  Future<void> logEvent(String name, [Map<String, Object>? parameters]) async {
+lib\core\telemetry.dart:90:      await FirebaseAnalytics.instance.logEvent(
+lib\features\notes\presentation\pages\notes_page.dart:205:      await ref.read(telemetryProvider).logEvent(kEventNoteSaved, const {
+
+Pembacaan: tiga baris pertama adalah DEKLARASI (interface + dua implementasi).
+Baris 90 adalah penerusan ke SDK. Satu-satunya PEMANGGIL dari fitur adalah
+notes_page.dart:205.
+
+--- 2. Argumen pemanggilan di notes_page.dart (3 baris, apa adanya) ---
+205:      await ref.read(telemetryProvider).logEvent(kEventNoteSaved, const {
+206:        kParamScreenName: kScreenNotes,
+207:      });
+
+Argumen kedua adalah literal `const { kParamScreenName: kScreenNotes }`.
+Tidak ada variabel, tidak ada interpolasi, tidak ada objek Note.
+
+KONTROL POSITIF untuk pemeriksaan di atas: pola `const {` memang ada di
+berkas itu, sehingga "tidak menemukan variabel" bukan karena polanya salah:
+lib\features\notes\presentation\pages\notes_page.dart:205:      await ref.read(telemetryProvider).logEvent(kEventNoteSaved, const {
+
+--- 3. Apakah nama field sensitif dipakai sebagai kunci parameter? ---
+Perintah: rg -n "kParam|'title'|'body'|'email'|'token'|'note'" telemetry.dart notes_page.dart
+Hasil (3 baris, semuanya konstanta yang dideklarasikan, bukan data):
+lib\core\telemetry.dart:34:const String kParamScreenName = 'screen_name';
+lib\core\telemetry.dart:36:/// Nilai [kParamScreenName] untuk halaman daftar catatan.
+lib\features\notes\presentation\pages\notes_page.dart:206:        kParamScreenName: kScreenNotes,
+
+KONTROL POSITIF: pencarian yang sama menemukan `kParamScreenName`, jadi
+grep-nya bekerja. Tidak ada `'title'`, `'body'`, `'email'`, `'token'`, atau
+`'note'` sebagai kunci parameter mana pun.
+
+--- 4. Kunci parameter yang benar-benar terkirim (satu-satunya) ---
+lib\core\telemetry.dart:28:const String kEventNoteSaved = 'note_saved';
+lib\core\telemetry.dart:34:const String kParamScreenName = 'screen_name';
+lib\core\telemetry.dart:37:const String kScreenNotes = 'notes';
+lib\features\notes\presentation\pages\notes_page.dart:205:      await ref.read(telemetryProvider).logEvent(kEventNoteSaved, const {
+lib\features\notes\presentation\pages\notes_page.dart:206:        kParamScreenName: kScreenNotes,
+
+--- 5. Pencetakan/log lokal di lib/ (bisa membocorkan ke logcat) ---
+Perintah: rg -n "debugPrint|print\(|developer\.log" lib
+lib\main.dart:45:    debugPrint('Firebase tidak tersedia; telemetry dimatikan: $error');
+lib\main.dart:75:    debugPrint('TELEMETRY_SELF_TEST aktif: error non-fatal dikirim.');
+
+Dua baris saja. Yang pertama menyertakan objek error Firebase (bukan data
+pengguna); yang kedua pesan tetap. Tidak ada pencetakan judul/isi catatan.
+
+--- 6. Kontrol cakupan (berapa yang diperiksa) ---
+jumlah berkas .dart di lib/: 39
+jumlah pemanggilan logEvent dari fitur (bukan deklarasi): 1
+jumlah kunci parameter berbeda yang terkirim: 1 (screen_name)
+
+--- 7. Batas audit ini ---
+Audit ini memeriksa KODE SUMBER. Ia tidak memeriksa isi jaringan yang
+benar-benar dikirim (tidak ada Firebase terkonfigurasi, jadi tidak ada
+trafik untuk diperiksa). Yang menutup celah itu sementara: test negatif di
+test/telemetry/telemetry_test.dart, yang memeriksa payload di level objek.

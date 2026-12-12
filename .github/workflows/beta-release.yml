@@ -1,0 +1,138 @@
+# Workflow kandidat rilis beta untuk project minggu 14 — dibuat mengikuti
+# codelab "Deployment dan Monitoring".
+#
+# Alur (commit → artefak beta):
+#   1. checkout source
+#   2. siapkan Flutter versi terpin
+#   3. gate: format → analyze → test
+#   4. build AAB release
+#   5. unggah AAB sebagai artefak `release-aab` (retensi 14 hari)
+#
+# Kenapa workflow TERPISAH, bukan menambah job di `flutter-ci.yml`:
+# setiap artefak harus bisa ditelusuri ke minggu yang menghasilkannya.
+# `flutter-ci.yml` milik project minggu 13 dan tidak diubah supaya bukti
+# run minggu 13 yang sudah dinilai tetap sah. `ci.yml` (matriks 07/11/12)
+# juga tidak diubah: ia hanya menguji, tidak membangun.
+#
+# PENTING — apa yang TIDAK dilakukan workflow ini:
+# AAB di sini ditandatangani DEBUG keystore, karena CI tidak menyimpan
+# `key.properties` maupun keystore beta (memang tidak boleh). Artefak ini
+# adalah bukti bahwa build release berhasil di lingkungan bersih, BUKAN
+# artefak yang didistribusikan ke tester. AAB yang diunggah ke Firebase
+# App Distribution dibangun lokal dengan keystore beta; kedua hash
+# dicatat di `docs/release-report.md` dan `docs/evidence/local-build.txt`.
+#
+# Catatan keamanan:
+# - `permissions: contents: read` — tidak perlu menulis apa pun.
+# - Tidak ada secret. `pull_request_target` sengaja tidak dipakai.
+name: Beta Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------
+  # Job 1: gerbang kualitas. Kalau merah, AAB tidak dibangun sama sekali.
+  # ---------------------------------------------------------------------
+  verify:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 14-week-14-deployment-monitoring/week5_offline_notes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Dipin ke versi yang dipakai mesin pengembang. `channel: stable`
+          # saja berarti hasil bisa berubah hanya karena Flutter rilis baru.
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      - name: Versi toolchain
+        run: flutter --version
+
+      - run: flutter pub get
+
+      - run: dart format --output=none --set-exit-if-changed .
+
+      # `--fatal-infos`: info ikut menggagalkan job, bukan hanya warning.
+      - run: flutter analyze --fatal-infos
+
+      # Test minggu 14 mencakup `test/telemetry/telemetry_test.dart`, yang
+      # membuktikan judul/isi catatan tidak ikut terkirim ke Analytics.
+      - run: flutter test
+
+  # ---------------------------------------------------------------------
+  # Job 2: build AAB. Hanya jalan kalau job verify hijau.
+  # ---------------------------------------------------------------------
+  build-aab:
+    name: Build AAB
+    needs: verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 14-week-14-deployment-monitoring/week5_offline_notes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      # JDK dipin supaya Gradle tidak memakai versi berbeda saat image
+      # runner diperbarui. Gradle 9.x butuh JDK 17+.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: flutter pub get
+
+      # Tanpa `key.properties` dan `google-services.json`, build.gradle.kts
+      # otomatis memakai debug signing dan tidak menerapkan plugin Firebase.
+      # Itu disengaja: job ini tidak boleh butuh secret.
+      - run: flutter build appbundle --release
+
+      # Bukti di log run: versi aplikasi dan sidik jari berkas. Tanpa ini,
+      # "AAB sudah dibangun" hanya bisa dipercaya, tidak diperiksa.
+      - name: Catat versi dan hash AAB
+        run: |
+          set -euo pipefail
+          echo "== versi dari pubspec.yaml =="
+          grep -E '^version:' pubspec.yaml
+          echo
+          echo "== berkas hasil build =="
+          ls -l build/app/outputs/bundle/release/app-release.aab
+          echo
+          echo "== sha256 =="
+          sha256sum build/app/outputs/bundle/release/app-release.aab
+
+      # `if-no-files-found: error` hanya gagal bila TIDAK ADA berkas sama
+      # sekali; satu berkas hilang karena nama berubah bisa lolos diam-diam.
+      - name: Pastikan AAB ada
+        run: test -s build/app/outputs/bundle/release/app-release.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-aab
+          # PENTING: `path` relatif terhadap ROOT repository, bukan terhadap
+          # `defaults.run.working-directory`. Tanpa prefiks folder minggu 14,
+          # artefak tidak ditemukan dan job mati karena
+          # `if-no-files-found: error`.
+          path: 14-week-14-deployment-monitoring/week5_offline_notes/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
