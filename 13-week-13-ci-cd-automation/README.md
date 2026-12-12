@@ -9,6 +9,7 @@ Setiap klaim di dokumen ini punya bukti yang bisa dijalankan ulang mesin.
 - **Versi**: `1.1.0+13` (versionName `1.1.0`, versionCode `13`)
 - **Workflow**: `.github/workflows/flutter-ci.yml` (baru) + `.github/workflows/ci.yml` (diperbaiki)
 - **Toolchain dipin**: Flutter `3.47.4`, JDK `17`
+- **Status CI**: hijau pada commit `b953ee5` — [Flutter CI](https://github.com/joenasiq/244107020158-mobile-course/actions/runs/48956087163) (409 s) dan [ci matriks](https://github.com/joenasiq/244107020158-mobile-course/actions/runs/48956087184) (112 s)
 
 ## Materi yang dipelajari (ringkas)
 
@@ -68,7 +69,7 @@ template codelab, tetapi memperbaiki pipeline yang mati.
 |---|---|---|---|
 | 1 | Workflow format, analisis, test | Job `verify` di `flutter-ci.yml`; matriks 3 project di `ci.yml` | [`docs/evidence/workflow-lint.txt`](docs/evidence/workflow-lint.txt) |
 | 2 | Build APK **dan** AAB, simpan sebagai artefak | Job `build-android` + `upload-artifact@v4` (`if-no-files-found: error`, retensi 7 hari) | [`docs/evidence/local-build.txt`](docs/evidence/local-build.txt) |
-| 3 | Jalankan via PR/push + sertakan bukti & commit | Menunggu push pemilik repo; prosedur & kolom bukti sudah disiapkan | [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md) |
+| 3 | Jalankan via PR/push + sertakan bukti & commit | Dijalankan lewat push ke `main` pada commit `b953ee5`; kedua workflow `success`, 2 artefak terbentuk | [run 48956087163](https://github.com/joenasiq/244107020158-mobile-course/actions/runs/48956087163) + [`ci-run.md`](docs/evidence/ci-run.md) + [`ci-runs.json`](docs/evidence/ci-runs.json) |
 | 4 | Dokumentasikan versi, pemeriksaan, risiko keamanan | Tabel versi + `docs/pipeline.md` + `docs/security-review.md` | dokumen ini §Versi & §Risiko |
 | 5 | Jalankan perintah yang sama di lokal sebelum push | Seluruh urutan CI dijalankan lokal, termasuk build release | `local-gate.txt`, `local-build.txt` |
 | 6 | Jangan hapus pemeriksaan agar hijau | Tidak ada step dihapus/dilonggarkan; `--fatal-infos` justru ditambahkan | diff workflow |
@@ -151,6 +152,50 @@ sama seperti CI, supaya run **pertama** tidak merah karena project lama:
 
 Bukti: [`docs/evidence/ci-matrix-preflight.txt`](docs/evidence/ci-matrix-preflight.txt).
 
+## Bukti run remote (sudah terjadi)
+
+Commit `b953ee5` ("commit week 13 assignment") di-`push` ke `main` dan
+memicu **dua** workflow. Keduanya selesai dengan conclusion `success`.
+Angka di bawah ditarik mesin dari GitHub REST API oleh
+[`tool/fetch_ci_evidence.py`](../tool/fetch_ci_evidence.py); data mentah
+tersimpan di [`docs/evidence/ci-runs.json`](docs/evidence/ci-runs.json).
+
+| Workflow | Commit | Event | Conclusion | Durasi | URL |
+|---|---|---|---|---:|---|
+| `ci` (matriks 07/11/12) | `b953ee5` | push | **success** | 112 s | [run 48956087184](https://github.com/joenasiq/244107020158-mobile-course/actions/runs/48956087184) |
+| `Flutter CI` (minggu 13) | `b953ee5` | push | **success** | 409 s | [run 48956087163](https://github.com/joenasiq/244107020158-mobile-course/actions/runs/48956087163) |
+
+Job pada `Flutter CI` — semuanya `success`:
+
+| Job | Durasi | Isi step yang berjalan |
+|---|---:|---|
+| `Format, analyze, test` | 107 s | `flutter --version`, `pub get`, `dart format`, `analyze --fatal-infos`, `test --coverage`, `upload-artifact` |
+| `Build APK & AAB` | 296 s | `setup-java 17`, `build apk --release`, `build appbundle --release`, catat versi+hash, cek berkas, `upload-artifact` |
+
+Job matriks `ci`: `07-...` 89 s, `11-...` 100 s, `12-...` 108 s — ketiganya
+`success`, menjalankan `format` + `analyze --fatal-infos` + `test`.
+
+Artefak yang benar-benar terbentuk (dari API):
+
+| Nama | Ukuran | SHA-256 (digest ZIP artefak) | Kedaluwarsa |
+|---|---:|---|---|
+| `android-builds` | 77.745.356 B | `sha256:dd7ed1e3…63aaa4` | 2026-12-19 |
+| `coverage-lcov` | 3.304 B | `sha256:0420f53b…ed217f9` | 2026-12-19 |
+
+Dua hal yang **terbukti** oleh run ini dan sebelumnya hanya dugaan:
+
+1. Jebakan path artefak (§4.2 `docs/pipeline.md`) nyata dan sudah benar —
+   `upload-artifact` di job build **berhasil**, artinya prefiks
+   `13-week-13-ci-cd-automation/week5_offline_notes/` memang diperlukan dan
+   sudah dipakai.
+2. `build-android` berjalan **setelah** `verify` hijau (`needs`), bukan paralel:
+   job build mulai 09:10:58, yaitu 2 detik setelah `verify` selesai 09:10:56.
+
+Yang **tidak** bisa saya buktikan dari sini: isi log step dan hash APK/AAB
+individual, karena unduhan log job dan unduhan artefak lewat API mewajibkan
+autentikasi (`403` dan `401` tanpa token). Hash APK/AAB tercetak di log step
+**Catat versi dan hash artefak** dan bisa dibaca pemilik repo di tab Actions.
+
 ## Versi
 
 | Sebelum | Sesudah | Alasan |
@@ -169,15 +214,27 @@ wewenang pemilik repo (sama seperti commit/push).
 
 ## Artefak
 
+Build **lokal** (mesin pengembang):
+
 | Berkas | Ukuran | SHA-256 |
 |---|---:|---|
 | `app-release.apk` | 54.166.185 B | `C16FBDBCC43E0C51AB4517A84343DB2F08E0047531B02C572F35B4A53642566C` |
 | `app-release.aab` | 52.998.935 B | `AFD8D8769C39EA88C9B27D70B024EA19D494C04FFCB1DFC0B661F64C71D42120` |
 
-Angka di atas dari build **lokal** (mesin pengembang). Artefak CI akan punya
-hash berbeda karena build tidak bit-reproducible — yang harus sama adalah
-versi (`1.1.0+13`) dan ukuran dalam orde yang sama. Hash artefak CI dicatat
-di [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md) setelah run pertama.
+Build **CI** (dari API, run 48956087163):
+
+| Artefak | Ukuran | SHA-256 (digest ZIP) |
+|---|---:|---|
+| `android-builds` (berisi APK + AAB) | 77.745.356 B | `sha256:dd7ed1e306dcb7b99cd0058df53c202565274a7a9fbab65bb9a0e307af63aaa4` |
+| `coverage-lcov` (`lcov.info`) | 3.304 B | `sha256:0420f53bd52b72361cceaf66d8fb9ad95a94ef685bcf6554adaf92587ed217f9` |
+
+Dua hash di atas **tidak sebanding**: yang lokal adalah hash berkas APK/AAB
+mentah, sedangkan yang CI adalah hash ZIP artefak yang dibuat GitHub. Build
+Android juga tidak bit-reproducible, jadi hash berkasnya memang akan berbeda.
+Yang sebanding dan sudah diperiksa: versi (`1.1.0+13`), keberadaan kedua
+berkas (`test -s` lulus), dan hasil test. Hash APK/AAB versi CI tercetak di
+log step **Catat versi dan hash artefak** (tidak dapat saya unduh tanpa token;
+lihat §Batas pengambilan bukti di [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md)).
 
 ## Risiko keamanan (ringkas)
 
@@ -195,13 +252,13 @@ Rincian + bukti di [`docs/security-review.md`](docs/security-review.md).
 
 ## Temuan yang belum terselesaikan
 
-1. **Bukti run remote belum ada.** Workflow sudah siap dan tervalidasi, tetapi
-   saya tidak melakukan commit/push (aturan portofolio: pemilik repo yang
-   push). [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md) dihasilkan
-   `tool/fetch_ci_evidence.py` dan saat ini menyatakan **BELUM ADA RUN**.
-   Prosedur pengambilan bukti ada di
-   [`docs/pipeline.md`](docs/pipeline.md) §7. Sampai run pertama terjadi,
-   status pipeline di GitHub adalah **belum terverifikasi**, bukan "hijau".
+1. **Log job dan unduhan artefak tidak bisa ditarik tanpa token.** Run remote
+   sudah ada dan hijau (commit `b953ee5`), tetapi `GET .../actions/jobs/{id}/logs`
+   mengembalikan `403` dan `.../artifacts/{id}/zip` mengembalikan `401` tanpa
+   autentikasi. Karena itu hash APK/AAB versi CI tidak saya kutip — hanya
+   `digest` ZIP artefak dari API. Pemilik repo bisa membacanya di log step
+   **Catat versi dan hash artefak**, atau menjalankan skrip dengan
+   `GITHUB_TOKEN` untuk melengkapinya.
 2. **Signing release masih debug.** Lihat risiko #1. Ini penghalang nyata
    untuk rilis Play, bukan detail kosmetik.
 3. **Flaky test sekali teramati.** Pada satu run `flutter test` di Week 12,
@@ -232,6 +289,7 @@ Rincian + bukti di [`docs/security-review.md`](docs/security-review.md).
 │   │   ├── ci-before.txt            # bukti CI tidak pernah jalan (API + trigger)
 │   │   ├── ci-matrix-preflight.txt  # week 7/11/12: format + analyze + test
 │   │   ├── ci-run.md                # dihasilkan tool/fetch_ci_evidence.py
+│   │   ├── ci-runs.json             # dump mentah API (run, job, step, artefak)
 │   │   ├── local-gate.txt           # format + analyze --fatal-infos + test
 │   │   ├── local-build.txt          # build APK/AAB + hash + versi
 │   │   └── workflow-lint.txt        # validator struktur workflow
@@ -286,13 +344,20 @@ Android, bukan kode Dart.
 
 **1. Masalah apa yang ditemukan otomatis sebelum perubahan di-merge?**
 
-Untuk repo ini, pertanyaan itu berubah jadi lebih tajam: **tidak ada** yang
-ditemukan otomatis, karena workflow-nya tidak pernah berjalan (`total_count: 0`).
-Itu justru masalah terbesar yang ditemukan minggu ini. Setelah trigger
-diperbaiki, yang akan tertangkap otomatis adalah: file yang belum diformat,
-info/warning analyzer, dan regresi 124 test perilaku. Ketiganya adalah jenis
-kesalahan yang paling sering terjadi saat mengedit cepat dan paling membosankan
-untuk diperiksa manual — tepat sasaran untuk diotomatiskan.
+Jawaban untuk minggu ini punya dua lapis. **Sebelum perbaikan**, jawabannya
+"tidak ada" — workflow tidak pernah berjalan sama sekali (`total_count: 0`),
+dan itu sendiri masalah terbesar yang ditemukan. **Setelah perbaikan**, push
+`b953ee5` membuktikan pipeline benar-benar jalan: tiga project lama diuji
+(30 + 101 + 124 test), project minggu 13 diformat, dianalisis
+(`--fatal-infos`), diuji (124 test), lalu dibangun jadi APK + AAB. Jadi yang
+kini tertangkap otomatis adalah: file yang belum diformat, info/warning
+analyzer, regresi test perilaku, dan build Android yang rusak — empat jenis
+kesalahan yang paling membosankan untuk diperiksa manual dan paling mahal
+kalau lolos ke `main`.
+
+Yang perlu ditegaskan: hijau pada run pertama berarti **tidak ada** masalah
+yang ditemukan, bukan bahwa pipeline menemukan sesuatu. Nilai CI di sini
+adalah untuk commit-commit berikutnya, dan itu belum bisa dibuktikan hari ini.
 
 **2. Informasi apa yang Anda butuhkan untuk menyelidiki build yang gagal?**
 
@@ -316,9 +381,10 @@ pekerjaan, bukan menghapus tanggung jawab.
 
 ## Batasan
 
-1. **Run remote belum terjadi.** Semua bukti di sini berasal dari eksekusi
-   lokal + validasi struktur workflow. Klaim "pipeline hijau di GitHub" belum
-   bisa dibuat sampai pemilik repo push.
+1. **Log job & unduhan artefak butuh token.** Run remote sudah terjadi dan
+   hijau, tetapi isi log dan berkas artefak tidak dapat saya unduh tanpa
+   autentikasi. Yang saya kutip hanya metadata API (status, durasi, ukuran,
+   digest).
 2. **Build tidak bit-reproducible.** Hash artefak lokal ≠ hash artefak CI.
    Yang sebanding: versi, ukuran dalam orde sama, dan hasil test.
 3. **Build memakai debug keystore.** Artefak untuk uji internal, bukan rilis.
@@ -329,7 +395,8 @@ pekerjaan, bukan menghapus tanggung jawab.
    `test/performance/profile_chart_test.dart`; yang dibuktikan mesin adalah
    file ter-render (dimensi + ukuran + SHA-256 di
    [`docs/screenshots-manifest.txt`](docs/screenshots-manifest.txt)).
-6. **Tidak ada commit/push** oleh pembuat dokumen ini.
+6. **Commit/push dilakukan pemilik repo, bukan asisten.** Commit `b953ee5`
+   dibuat dan di-push oleh pemilik repository.
 
 ## Dokumen terkait
 
@@ -339,7 +406,8 @@ pekerjaan, bukan menghapus tanggung jawab.
 - [`docs/screenshots-manifest.txt`](docs/screenshots-manifest.txt) — hash/dimensi/ukuran PNG
 - [`docs/evidence/ci-before.txt`](docs/evidence/ci-before.txt) — bukti CI tidak pernah jalan
 - [`docs/evidence/ci-matrix-preflight.txt`](docs/evidence/ci-matrix-preflight.txt) — pre-flight matriks week 7/11/12
-- [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md) — bukti run remote (menunggu push)
+- [`docs/evidence/ci-run.md`](docs/evidence/ci-run.md) — bukti run remote (dihasilkan mesin, run `b953ee5` hijau)
+- [`docs/evidence/ci-runs.json`](docs/evidence/ci-runs.json) — dump mentah API: run, job, step, artefak
 - [`docs/evidence/local-gate.txt`](docs/evidence/local-gate.txt) — gate lokal apa adanya
 - [`docs/evidence/local-build.txt`](docs/evidence/local-build.txt) — build APK/AAB + hash
 - [`docs/evidence/workflow-lint.txt`](docs/evidence/workflow-lint.txt) — validator workflow

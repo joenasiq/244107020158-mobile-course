@@ -205,15 +205,38 @@ git tag -a v1.1.0 -m "Rilis 1.1.0: pipeline CI/CD + artefak Android"
 git push origin v1.1.0
 ```
 
-Ceklis yang harus dibuktikan dari run nyata:
+Ceklis yang harus dibuktikan dari run nyata — **status per 12 Des 2026, run
+`b953ee5`**:
 
-- [ ] Job `verify` benar-benar menjalankan `dart format`, `analyze --fatal-infos`,
-      dan `flutter test` (terlihat di log step).
-- [ ] `build-android` **tidak** berjalan ketika `verify` merah (`needs: verify`).
-- [ ] Kedua artefak terunduh dan berisi `app-release.apk` + `app-release.aab`.
+- [x] Job `verify` benar-benar menjalankan `dart format`,
+      `analyze --fatal-infos`, dan `flutter test` — ketiga step muncul di
+      daftar step job `Format, analyze, test` dengan conclusion `success`.
+- [x] `build-android` berjalan **setelah** `verify` hijau, bukan paralel:
+      job build mulai 09:10:58, `verify` selesai 09:10:56.
+- [ ] `build-android` **tidak** berjalan ketika `verify` merah (`needs: verify`) —
+      belum diuji dengan run sengaja gagal. Yang ada baru bukti urutan pada
+      run hijau, bukan bukti penolakan.
+- [x] Kedua artefak terbentuk dan terdaftar di API: `android-builds`
+      (77.745.356 B) dan `coverage-lcov` (3.304 B).
 - [ ] `aapt2 dump badging` pada APK hasil CI menunjukkan `versionCode='13'`,
-      `versionName='1.1.0'`.
-- [ ] Log step "Catat versi dan hash artefak" mencetak `sha256sum` kedua berkas.
+      `versionName='1.1.0'` — **belum dapat dibuktikan dari sini**: unduhan
+      artefak lewat API mengembalikan `401` tanpa token. Yang bisa dipastikan:
+      commit `b953ee5` berisi `version: 1.1.0+13` (`git show`), dan build
+      berjalan dari commit itu.
+- [ ] Log step "Catat versi dan hash artefak" mencetak `sha256sum` kedua
+      berkas — step-nya `success`, tetapi isi log tidak dapat diunduh tanpa
+      autentikasi (`403`).
+
+Untuk melengkapi dua butir terakhir, jalankan skrip dengan token:
+
+```powershell
+$env:GITHUB_TOKEN="ghp_..."     # scope: public_repo cukup untuk repo publik
+python tool/fetch_ci_evidence.py
+```
+
+Catatan jujur: ceklis di atas dibuktikan lewat **metadata API** (status job,
+step, waktu, ukuran, digest), bukan lewat membaca isi log. Perbedaannya nyata
+dan tidak saya samarkan.
 
 Kalau run merah, perbaiki penyebabnya — jangan menghapus pemeriksaan:
 

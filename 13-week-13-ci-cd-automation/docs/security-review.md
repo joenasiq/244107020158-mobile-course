@@ -108,10 +108,12 @@ utang, bukan dianggap selesai.
 ### 3.3 Artefak dapat diunduh selama 7 hari
 
 Untuk repository publik, artefak bisa diunduh siapa pun yang bisa melihat run.
-Isinya APK/AAB yang tidak memuat kredensial (lihat 2.2), tetapi memuat kode
-aplikasi. `retention-days: 7` membatasi jendelanya. Kalau nanti ada build yang
-memuat konfigurasi sensitif, retensi harus dipersingkat atau artefak tidak
-diunggah untuk PR dari fork.
+Ini bukan dugaan lagi: run `b953ee5` menghasilkan `android-builds` (77,7 MB)
+dan `coverage-lcov` (3,3 KB) yang terdaftar di API publik dan kedaluwarsa
+2026-12-19. Isinya APK/AAB yang tidak memuat kredensial (lihat 2.2), tetapi
+memuat kode aplikasi. `retention-days: 7` membatasi jendelanya. Kalau nanti ada
+build yang memuat konfigurasi sensitif, retensi harus dipersingkat atau
+artefak tidak diunggah untuk PR dari fork.
 
 ### 3.4 Dependency belum diaudit otomatis
 
