@@ -1,0 +1,6 @@
+﻿=== python tool/validate_workflows.py (dari root repo) ===
+  catatan: ci.yml: OK (1 job)
+  catatan: flutter-ci.yml: OK (2 job)
+
+2 workflow valid secara struktur.
+exit=0

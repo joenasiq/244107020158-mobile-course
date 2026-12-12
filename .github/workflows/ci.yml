@@ -3,16 +3,40 @@
 # otomatisasi: dart format + CI menolak PR kotor").
 #
 # Lingkup: project yang jadi target review tengah semester —
-# week5_offline_notes hasil refactor minggu 7. Job sengaja satu dan
-# kecil: PR kotor harus ditolak MESIN sebelum dibaca manusia.
-# Bila minggu berikutnya (11/12) ingin ikut dikunci, tambahkan entri
-# pada matriks `project` — tidak perlu job baru.
+# week5_offline_notes hasil refactor minggu 7 — plus salinan minggu 11
+# dan 12. Job sengaja satu dan kecil: PR kotor harus ditolak MESIN
+# sebelum dibaca manusia.
+#
+# Minggu 13 (CI/CD): file ini diperbaiki. Sebelumnya trigger `push`
+# hanya mendengarkan branch `develop`, padahal branch utama repository
+# adalah `main` — akibatnya workflow TIDAK PERNAH berjalan sama sekali
+# (dibuktikan `GET /repos/.../actions/runs` → `total_count: 0` pada
+# 12 Des 2026). Sekarang `main` ikut didengarkan, `develop` dipertahankan
+# agar alur lama tidak rusak, dan `workflow_dispatch` ditambahkan supaya
+# pipeline bisa dijalankan manual saat review.
+#
+# Project minggu 13 TIDAK dimasukkan ke matriks ini: ia punya workflow
+# sendiri (`.github/workflows/flutter-ci.yml`) yang menguji, membangun
+# APK/AAB, dan mengunggah artefak. Kalau dimasukkan ke sini juga, setiap
+# push menjalankan dua kali pengujian untuk kode yang sama.
 name: ci
 
 on:
   pull_request:
   push:
-    branches: [develop]
+    branches: [main, develop]
+  workflow_dispatch:
+
+# Job ini hanya membaca kode. Tanpa `permissions` eksplisit, token
+# mewarisi default repository yang bisa lebih luas dari yang dibutuhkan.
+permissions:
+  contents: read
+
+# Push berturut-turut ke branch yang sama membatalkan run sebelumnya:
+# antrean CI tidak menumpuk, dan hasil yang dibaca selalu commit terakhir.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -31,9 +55,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
+          # Dipin ke versi yang dipakai di mesin pengembang (Flutter 3.47.4).
+          # `channel: stable` saja berarti build bisa tiba-tiba berbeda
+          # hanya karena Flutter merilis versi baru.
+          flutter-version: '3.47.4'
           channel: stable
-      # Urutan gerbang = urutan codelab: error dulu, style, lalu perilaku.
+          cache: true
+      # Urutan gerbang = urutan codelab: style, error, lalu perilaku.
+      # `dart format` didahulukan karena ia yang paling murah dan paling
+      # sering gagal; `--fatal-infos` membuat info (bukan hanya warning)
+      # ikut menggagalkan job.
       - run: flutter pub get
-      - run: flutter analyze
       - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --fatal-infos
       - run: flutter test

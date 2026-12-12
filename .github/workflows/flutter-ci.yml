@@ -1,0 +1,158 @@
+# Workflow CI/CD untuk project minggu 13 — dibuat mengikuti codelab
+# "CI/CD dan Otomatisasi".
+#
+# Alur (commit → artefak):
+#   1. checkout source
+#   2. siapkan Flutter versi terpin
+#   3. gate: format → analyze → test (+coverage)
+#   4. build APK & AAB release
+#   5. unggah keduanya sebagai artefak yang bisa diunduh dari tab Actions
+#
+# Kenapa terpisah dari `ci.yml`: `ci.yml` adalah matriks lintas-project
+# (minggu 7/11/12) yang hanya menguji. File ini menambahkan build dan
+# artefak untuk project minggu 13. Kalau digabung, setiap push menjalankan
+# dua kali pengujian untuk kode yang sama.
+#
+# Catatan keamanan (rinci di docs/security-review.md):
+# - `permissions: contents: read` — workflow ini tidak perlu menulis apa pun.
+# - Tidak ada secret yang dipakai. Build memakai debug keystore dari
+#   `android/app/build.gradle.kts`, jadi artefak ini untuk uji internal,
+#   BUKAN untuk diunggah ke Play Store.
+# - `pull_request_target` sengaja tidak dipakai: ia memberi akses secret
+#   ke kode dari fork.
+name: Flutter CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------
+  # Job 1: gerbang kualitas. Tidak menghasilkan artefak; kalau merah,
+  # job build tidak dijalankan sama sekali (`needs`).
+  # ---------------------------------------------------------------------
+  verify:
+    name: Format, analyze, test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 13-week-13-ci-cd-automation/week5_offline_notes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # Dipin ke versi yang dipakai di mesin pengembang. `channel: stable`
+          # saja berarti hasil CI bisa berubah hanya karena Flutter merilis
+          # versi baru (build tidak reproducible).
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      - name: Versi toolchain
+        run: flutter --version
+
+      - run: flutter pub get
+
+      # Style dulu: paling murah dan paling sering gagal. `--set-exit-if-changed`
+      # membuat job merah kalau ada file yang belum diformat.
+      - run: dart format --output=none --set-exit-if-changed .
+
+      # `--fatal-infos`: info (bukan hanya warning/error) ikut menggagalkan job.
+      - run: flutter analyze --fatal-infos
+
+      # Test menulis PNG ke `../screenshots` dan membaca `../docs/metrics`;
+      # keduanya ada di repo (docs/metrics ikut di-commit sebagai bukti
+      # minggu 11). Tanpa itu, test grafik akan merah.
+      - run: flutter test --coverage
+
+      # Coverage diunggah sebagai artefak terpisah supaya angka 74% di
+      # dokumentasi bisa ditelusuri ke file lcov mentah dari run tertentu.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: 13-week-13-ci-cd-automation/week5_offline_notes/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 7
+
+  # ---------------------------------------------------------------------
+  # Job 2: build Android. Hanya jalan kalau job verify hijau.
+  # ---------------------------------------------------------------------
+  build-android:
+    name: Build APK & AAB
+    needs: verify
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 13-week-13-ci-cd-automation/week5_offline_notes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.4'
+          channel: stable
+          cache: true
+
+      # JDK dipin supaya Gradle tidak memakai versi berbeda saat image
+      # runner diperbarui. Gradle 9.x butuh JDK 17+.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: flutter pub get
+
+      # APK: praktis untuk instalasi dan uji internal.
+      - run: flutter build apk --release
+
+      # AAB: format distribusi untuk alur Google Play.
+      - run: flutter build appbundle --release
+
+      # Bukti yang tercetak di log run: versi aplikasi dan sidik jari file.
+      # Tanpa ini, "artefak sudah dibangun" hanya bisa dipercaya, tidak dicek.
+      - name: Catat versi dan hash artefak
+        run: |
+          set -euo pipefail
+          echo "== versi dari pubspec.yaml =="
+          grep -E '^version:' pubspec.yaml
+          echo
+          echo "== berkas hasil build =="
+          ls -l build/app/outputs/flutter-apk/app-release.apk
+          ls -l build/app/outputs/bundle/release/app-release.aab
+          echo
+          echo "== sha256 =="
+          sha256sum build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/bundle/release/app-release.aab
+
+      # Gagal eksplisit kalau salah satu berkas tidak ada. `upload-artifact`
+      # dengan `if-no-files-found: error` hanya gagal bila TIDAK ADA berkas
+      # sama sekali, sehingga satu berkas hilang bisa lolos diam-diam.
+      - name: Pastikan APK dan AAB ada
+        run: |
+          set -euo pipefail
+          test -s build/app/outputs/flutter-apk/app-release.apk
+          test -s build/app/outputs/bundle/release/app-release.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-builds
+          # PENTING: `path` relatif terhadap ROOT repository, bukan terhadap
+          # `defaults.run.working-directory`. Tanpa prefiks folder minggu 13,
+          # artefak tidak ditemukan dan job mati karena
+          # `if-no-files-found: error`.
+          path: |
+            13-week-13-ci-cd-automation/week5_offline_notes/build/app/outputs/flutter-apk/app-release.apk
+            13-week-13-ci-cd-automation/week5_offline_notes/build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,30 @@
+﻿=== Pre-flight matriks ci.yml (minggu 7, 11, 12) ===
+Tujuan: memastikan run PERTAMA ci.yml tidak merah karena project lama.
+Waktu: 2026-12-12 14:32
+
+===== 07-week-7-clean-architecture\week5_offline_notes =====
+--- flutter analyze --fatal-infos ---
+Analyzing week5_offline_notes...                                
+No issues found! (ran in 45.4s)
+--- dart format --output=none --set-exit-if-changed . ---
+Formatted 34 files (0 changed) in 0.28 seconds.
+--- flutter test ---
+00:05 +30: All tests passed!
+
+===== 11-week-11-performance-optimization\week5_offline_notes =====
+--- flutter analyze --fatal-infos ---
+Analyzing week5_offline_notes...                                
+No issues found! (ran in 35.9s)
+--- dart format --output=none --set-exit-if-changed . ---
+Formatted 53 files (0 changed) in 0.37 seconds.
+--- flutter test ---
+00:12 +101: All tests passed!
+
+===== 12-week-12-testing-quality-assurance\week5_offline_notes =====
+--- flutter analyze --fatal-infos ---
+Analyzing week5_offline_notes...                                
+No issues found! (ran in 8.7s)
+--- dart format --output=none --set-exit-if-changed . ---
+Formatted 59 files (0 changed) in 0.32 seconds.
+--- flutter test ---
+00:16 +124: All tests passed!

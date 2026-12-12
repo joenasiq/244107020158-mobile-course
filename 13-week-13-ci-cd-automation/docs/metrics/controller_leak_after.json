@@ -1,0 +1,8 @@
+{
+  "phase": "after",
+  "recorded_at": "2026-12-12T14:37:39.290317",
+  "dialog_cycles": 5,
+  "controllers_created": 10,
+  "controllers_disposed": 10,
+  "leaked": 0
+}

@@ -1,0 +1,12 @@
+﻿=== Bukti: workflow TIDAK PERNAH berjalan (diambil 2026-12-12 14:22) ===
+GET https://api.github.com/repos/joenasiq/244107020158-mobile-course/actions/runs?per_page=5
+total_count = 0
+
+=== Trigger lama pada .github/workflows/ci.yml (commit 5227c41) ===
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+=== Branch utama repository ===
+git branch -vv -> * main 5227c41 [origin/main] commit week 12 assignment

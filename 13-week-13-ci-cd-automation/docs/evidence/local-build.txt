@@ -1,0 +1,46 @@
+﻿=== flutter build apk --release ===
+Running Gradle task 'assembleRelease'...                        
+flutter : WARNING: A restricted method in java.lang.System has been called
+At line:1 char:261
++ ... ut-File -Encoding utf8 $log; flutter build apk --release 2>&1 | Out-F ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an 
+unnamed module (file:/C:/Users/H%20P/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/
+native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Font asset "CupertinoIcons.ttf" was tree-shaken, reducing it from 257628 to 848 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 4884 bytes (99.7% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Running Gradle task 'assembleRelease'...                          521.9s
+ΓêÜ Built build\app\outputs\flutter-apk\app-release.apk (51.7MB)
+
+=== flutter build appbundle --release ===
+Running Gradle task 'bundleRelease'...                          
+flutter : WARNING: A restricted method in java.lang.System has been called
+At line:1 char:420
++ ... d -Encoding utf8 $log; flutter build appbundle --release 2>&1 | Out-F ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an 
+unnamed module (file:/C:/Users/H%20P/.gradle/wrapper/dists/gradle-9.3.1-all/9ot9r568e8zfvvd4mn8rbu1j0/gradle-9.3.1/lib/
+native-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Running Gradle task 'bundleRelease'...                             85.4s
+ΓêÜ Built build\app\outputs\bundle\release\app-release.aab (50.5MB)
+
+=== bukti artefak (mesin) ===
+versi pubspec: version: 1.1.0+13
+build\app\outputs\flutter-apk\app-release.apk | 54166185 B | C16FBDBCC43E0C51AB4517A84343DB2F08E0047531B02C572F35B4A53642566C
+build\app\outputs\bundle\release\app-release.aab | 52998935 B | AFD8D8769C39EA88C9B27D70B024EA19D494C04FFCB1DFC0B661F64C71D42120
