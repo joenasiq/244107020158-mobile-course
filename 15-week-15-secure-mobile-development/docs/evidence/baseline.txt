@@ -1,0 +1,58 @@
+=== Baseline minggu 15: salinan project minggu 14 (apa adanya) ===
+Waktu        : 2026-12-13 18:45
+HEAD         : 6527f2ce64c9818ade3f749afdaf84d63baee91e
+Sumber       : 14-week-14-deployment-monitoring/week5_offline_notes
+Salinan      : 15-week-15-secure-mobile-development/week5_offline_notes
+Toolchain    : Flutter 3.47.4 (stable), Java 24.0.2
+
+### Cara salin
+Daftar berkas diambil dari `git ls-files` (bukan salin folder rekursif),
+lalu setiap berkas disalin dengan `Copy-Item`. Tujuannya: `build/`,
+`.dart_tool/`, `coverage/`, dan artefak lain yang tidak terlacak TIDAK
+ikut, sehingga isi salinan bisa dibandingkan dengan commit apa adanya.
+
+Percobaan pertama memakai `git archive | tar -x` dan GAGAL dipakai:
+pipa PowerShell merusak aliran tar biner ("bad header checksum"), dan
+arsip yang berhasil pun mengembalikan CRLF (isi blob) sementara working
+tree memakai LF -- 65 berkas terlihat "berbeda" padahal hanya beda
+akhir baris. Salinan berbasis `git ls-files` + `Copy-Item` dipakai
+karena menghasilkan 0 beda hash.
+
+### Verifikasi hash
+Jumlah berkas dibandingkan : 189
+Berkas berbeda (SHA-256)   : 0
+
+### Berkas ter-ignore yang disalin manual
+- android/key.properties   (kredensial signing; tetap ter-ignore di git)
+- android/local.properties (path SDK; tetap ter-ignore di git)
+
+### Data pendukung yang ikut disalin
+- docs/metrics/ (13 berkas dari 14-.../docs/metrics)
+  Diperlukan oleh test/performance/profile_chart_test.dart
+  (membaca before-run1.json + after-run1.json).
+  Tanpa folder ini, 2 test gagal -- lihat
+  baseline-test-attempt1-missing-metrics.txt.
+
+### Gate baseline (harapan: sama dengan minggu 14)
+$ dart format --output=none --set-exit-if-changed .
+Formatted 61 files (0 changed) in 0.36 seconds.
+exit=0                                  -> baseline-format.txt
+
+$ flutter analyze --fatal-infos
+Analyzing week5_offline_notes...
+No issues found! (ran in 53.0s)
+exit=0                                  -> baseline-analyze.txt
+
+$ flutter test --coverage
+00:26 +131: All tests passed!
+exit=0                                  -> baseline-test.txt
+
+### Coverage baseline
+LF=1122  LH=825  825/1122 = 73.53%
+(identik dengan angka minggu 14: tidak ada kode yang berubah)
+
+### Artefak ter-render yang dihasilkan suite baseline
+18 PNG di 15-week-15-secure-mobile-development/screenshots/
+(dihasilkan ulang oleh test/screenshot_test.dart dan
+ test/performance/profile_chart_test.dart; hash dicatat di
+ docs/screenshots-manifest.txt)

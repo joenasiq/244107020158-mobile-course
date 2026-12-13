@@ -1,0 +1,97 @@
+=== Penyimpanan API key di perangkat — SESUDAH perbaikan ===
+Waktu        : 2026-12-13 20:15
+Perangkat    : emulator-5554 (Pixel_7, Android 13 / API 33, google_apis_playstore)
+Build        : debug, entry point tool/probes/secure_storage_probe.dart
+               flutter build apk --debug -t tool/probes/secure_storage_probe.dart
+
+Harness ini memakai konfigurasi PRODUKSI:
+    SecureApiKeyStore()  ->  FlutterSecureStorage(
+                               aOptions: AndroidOptions(
+                                 encryptedSharedPreferences: true))
+
+Nilai dummy    : DUMMYKEY-BUKAN-RAHASIA-0123456789
+Kunci produksi : ai_api_key
+
+### Langkah
+$ adb uninstall com.example.week5_offline_notes
+$ adb install build/app/outputs/flutter-apk/app-debug.apk
+$ adb shell am start -n com.example.week5_offline_notes/.MainActivity
+  Tampilan: "Secure storage: tulis + baca kembali OK (nilai dummy)"
+  (screenshot: screenshots/device-probe-encrypted.png)
+  Artinya jalur tulis DAN baca hidup di perangkat, bukan hanya lolos
+  kompilasi.
+
+$ adb shell run-as com.example.week5_offline_notes ls -la \
+      /data/data/com.example.week5_offline_notes/shared_prefs
+
+total 48
+drwxrwx--x 2 u0_a191 u0_a191 4096 2026-12-13 20:15 .
+drwx------ 7 u0_a191 u0_a191 4096 2026-12-13 20:14 ..
+-rw-rw---- 1 u0_a191 u0_a191  533 2026-12-13 20:15 FlutterSecureKeyStorage.xml
+-rw-rw---- 1 u0_a191 u0_a191 1382 2026-12-13 20:15 FlutterSecureStorage.xml
+-rw-rw---- 1 u0_a191 u0_a191  164 2026-12-13 20:14 FlutterSharedPreferences.xml
+-rw-rw---- 1 u0_a191 u0_a191  674 2026-12-13 20:14 com.google.android.gms.measurement.prefs.xml
+
+$ adb shell run-as com.example.week5_offline_notes cat \
+      /data/data/com.example.week5_offline_notes/shared_prefs/FlutterSecureStorage.xml
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="__androidx_security_crypto_encrypted_prefs_key_keyset__">12a901ab47e7a71ee7796db2997dc0ccaf33c2bb78e7140c67c11332c308bebd462dd33f6e2b3cb18d9fc3d7f698ca78710052f00b48bc2c3d32e72a79328973794f24d12f8b9dfb3ef6aef16bc4f56fb3736c1c2f88da0ac24b3409825f255e5b68d3e4c5266ccbb9edd2cbd00214ab68a3886e13dbee5828c40ca7c4c285a31e9d55b563ef39f6c6d1e5ea7a7b4fa039065a212d64d70df86f5d1d33367d0f5b5502a5928580bee51bbf621a4408e9e0b48a03123c0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e4165735369764b6579100118e9e0b48a032001</string>
+    <string name="__androidx_security_crypto_encrypted_prefs_value_keyset__">128601c2a5580ff017b46e474d6d5ebf95e0b4737eab4e45fdec2b45e4a92d13fd03482005fb4402c6244139244569aafd39ab8a039cc078208cd3f173591d457d7643a5336cc5094583b154ab50e2a8a7a81caea78c8bdeaf8877bd522c5796304b59ce1d2b2a1e2c11c079d4b58ae8acb45ce2bbbae23a001fa479b9339f2b4edea7584bab2bf4ca1a420895d6a42d123b0a30747970652e676f6f676c65617069732e636f6d2f676f6f676c652e63727970746f2e74696e6b2e41657347636d4b657910011895d6a42d2001</string>
+    <string name="ATFNMGnY6nEvq+rpk7R0Vd6pmbyJ6aXKHh/kT57Nrq9i+NkASbJxOcyaCTww8dbm6xVavX2abE8JjTP1J0/KD9osugdALqpPFtdsPaA4Nb5CYqPyQjY=">AQWpKxUfd4Q0RSrFRg6Nq64xOUlc2LP1JLomGK/pRfeV2LF0pz0NRHCCSJIBo8jv1iqnxB469Dq0I30T+u/KkAmWPvYL70L4mV8=</string>
+</map>
+
+### Pembacaan hasil — perbedaan yang bisa dibuktikan
+1. **Nama kunci ikut terenkripsi.** Jalur lama menampilkan base64 dari
+   "This is the prefix for a secure storage\n" + "ai_api_key"; sekarang
+   nama elemen berupa base64 acak
+   (ATFNMGnY6nEvq+rpk7R0Vd6pmbyJ6aXKHh/kT57Nrq9i+...). Tidak ada lagi
+   petunjuk bahwa aplikasi menyimpan API key, dan tidak ada nama kunci.
+
+2. **Dua keyset Jetpack Security terlihat di berkas**:
+     __androidx_security_crypto_encrypted_prefs_key_keyset__
+     __androidx_security_crypto_encrypted_prefs_value_keyset__
+   Keduanya bertipe `AesSivKey` (nama kunci, deterministik) dan
+   `AesGcmKey` (nilai, terautentikasi) — terbaca pada string
+   "google.crypto.tink.AesSivKey" / "AesGcmKey" di dalamnya. Ini bukti
+   bahwa jalur EncryptedSharedPreferences yang aktif, bukan jalur lama.
+
+3. **Master key tidak ada di berkas.** Kunci yang membungkus keyset
+   berada di Android Keystore; berkas ini hanya memuat keyset yang sudah
+   dibungkus. Berkas `FlutterSecureKeyStorage.xml` (533 B, sama besar pada
+   kedua jalur) adalah slot kunci milik plugin, bukan nilai API key.
+
+### Kontrol positif
+Nilai dummy yang sama, di SharedPreferences biasa, tetap terbaca:
+
+$ adb shell run-as com.example.week5_offline_notes cat \
+      /data/data/com.example.week5_offline_notes/shared_prefs/FlutterSharedPreferences.xml
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.probe.plaintext_control">DUMMYKEY-BUKAN-RAHASIA-0123456789</string>
+</map>
+
+$ adb shell "run-as com.example.week5_offline_notes \
+      grep -rl 'DUMMYKEY-BUKAN-RAHASIA-0123456789' \
+      /data/data/com.example.week5_offline_notes"
+
+/data/data/com.example.week5_offline_notes/app_flutter/flutter_assets/kernel_blob.bin
+/data/data/com.example.week5_offline_notes/shared_prefs/FlutterSharedPreferences.xml
+
+Kesimpulan yang boleh ditarik: `grep` berfungsi (menemukan nilai di dua
+berkas), dan nilai itu TIDAK ditemukan di FlutterSecureStorage.xml
+maupun FlutterSecureKeyStorage.xml.
+
+### Catatan jujur
+- Hasil grep di `kernel_blob.bin` berasal dari build DEBUG (kernel Dart
+  ikut di aset). Bukan kebocoran penyimpanan; tidak ada di build release.
+- Migrasi otomatis: plugin memanggil `checkAndMigrateToEncrypted` saat
+  membaca, jadi pengguna minggu 14 yang sudah menyimpan API key tidak
+  kehilangan nilainya setelah upgrade. Sesi ini TIDAK menguji migrasi
+  tersebut (butuh build lama -> build baru pada data yang sama), dan itu
+  dicatat sebagai belum terverifikasi di docs/security-review.md.
+- Image emulator `google_apis_playstore` tidak bisa di-root, sehingga data
+  dir build RELEASE tidak dapat dibaca. Verifikasi release memakai
+  `dumpsys package` dan `aapt2`.

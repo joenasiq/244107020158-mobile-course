@@ -1,0 +1,41 @@
+=== Coverage: empat pengukuran, dan mengapa angkanya tidak persis sama ===
+Waktu    : 2026-12-13
+Perintah : flutter test --coverage   (dijalankan 4x berurutan)
+
+| # | LH  | LF   | Persen | Catatan                                             |
+|---|-----|------|--------|-----------------------------------------------------|
+| 1 | 831 | 1115 | 74.53% | sebelum tool/probes/red_baseline_test.dart ada       |
+| 2 | 833 | 1115 | 74.71% | setelah probe ada                                   |
+| 3 | 832 | 1115 | 74.62% | pengulangan langsung dari perintah yang sama        |
+| 4 | 832 | 1115 | 74.62% | run yang keluarannya tersimpan di gate-test.txt     |
+
+Kesimpulan yang SAH dari tabel ini:
+
+  * Semua test lolos pada setiap pengukuran (`+148: All tests passed!`).
+  * LF (baris yang dapat dieksekusi) TETAP 1115 pada keempat pengukuran.
+  * LH (baris yang tereksekusi) bergerak 831-833 (selisih maksimum 0,2 poin).
+
+Kesimpulan yang TIDAK boleh diambil:
+
+  * "Coverage naik karena perubahan kode." Kode tidak berubah antara
+    pengukuran 2, 3, dan 4; yang berubah hanya angka LH.
+  * "74.71% adalah angka tetap." Tidak. Rentangnya 74.5-74.7%.
+
+Penyebab yang paling masuk akal: sebagian jalur asynchronous (timer retry,
+frame screenshot test, penulisan telemetry) kadang selesai sebelum test
+berakhir dan kadang tidak, tergantung penjadwalan. Karena itu laporan
+memakai rentang, bukan satu angka yang dipilih agar terlihat lebih baik.
+
+Pembanding baseline (minggu 14, docs/evidence/baseline.txt):
+  LF=1122  LH=825  = 73.53%
+
+Jadi hardening + 17 test keamanan menaikkan cakupan sekitar 1,0-1,2 poin
+persen, dan menurunkan LF sebesar 7 baris (kode pemetaan error yang bercabang
+diganti daftar tetap).
+
+Cara memeriksa ulang:
+
+  flutter test --coverage
+  $lcov = Get-Content coverage\lcov.info
+  ($lcov | ? { $_ -match '^LH:' } | % { [int]($_ -replace 'LH:','') } |
+     Measure-Object -Sum).Sum

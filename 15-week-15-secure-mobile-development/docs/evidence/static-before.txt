@@ -1,0 +1,23 @@
+=== APK minggu 14 (SEBELUM hardening) ===
+path : 14-week-14-deployment-monitoring\week5_offline_notes\build\app\outputs\flutter-apk\app-release.apk
+size : 55415210 B
+sha256: 8369B7F33F21D073FD5460CE69478E27FDDD8ECE71AD8FF82576DAAB3C48C486
+
+### package
+package: name='com.example.week5_offline_notes' versionCode='14' versionName='1.2.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+
+### uses-permission
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='com.google.android.gms.permission.AD_ID'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_ATTRIBUTION'
+uses-permission: name='android.permission.ACCESS_ADSERVICES_AD_ID'
+uses-permission: name='com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'
+uses-permission: name='com.example.week5_offline_notes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+### atribut application
+
+### signing
+Signer #1 certificate DN: CN=Week14 Beta, OU=Pemrograman Mobile, O=Polinema, L=Malang, ST=Jawa Timur, C=ID
+Signer #1 certificate SHA-256 digest: 8ba3835ac31e7410a1d593620c2c844d242c8458634dfe65a02a53b2d0c63b70

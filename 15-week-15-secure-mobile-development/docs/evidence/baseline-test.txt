@@ -1,0 +1,134 @@
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart
+00:00 +0: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — manajemen API key saveApiKey menyimpan key (di-trim)
+00:00 +1: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — manajemen API key hasApiKey true jika key tersedia
+00:00 +2: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — manajemen API key hasApiKey false jika key null
+00:00 +3: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — manajemen API key hasApiKey false jika key kosong
+00:00 +4: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — manajemen API key deleteApiKey menghapus key
+00:00 +5: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() melempar AiException jika API key belum diatur
+00:00 +6: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() melempar AiException jika prompt kosong
+00:00 +7: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() mengirim systemInstruction, prompt, dan config dengan benar
+00:00 +8: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() system prompt kosong tidak dikirim
+00:00 +9: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() HTTP 429 → pesan kuota yang ramah
+00:00 +10: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() HTTP 400 memakai pesan error dari API
+00:00 +11: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() HTTP 403 → pesan periksa API key
+00:00 +12: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() kandidat kosong → pesan ramah
+00:00 +13: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() finishReason SAFETY → pesan filter keamanan
+00:00 +14: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() SocketException → pesan koneksi
+00:00 +15: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() JSON rusak → pesan respons tidak terbaca
+00:00 +16: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() HTTP 404 → pesan model tidak ditemukan
+00:00 +17: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() HTTP 503 → pesan layanan gangguan
+00:00 +18: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() TimeoutException → pesan batas waktu
+00:00 +19: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() http.ClientException → pesan koneksi gagal
+00:00 +20: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() promptFeedback.blockReason → pesan pertanyaan diblokir
+00:00 +21: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiService — ask() finishReason PROHIBITED_CONTENT → tetap pesan filter keamanan
+00:00 +22: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini — regresi deprecation model default tidak boleh model yang sudah shutdown
+00:00 +23: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini — regresi deprecation model default memakai string yang diverifikasi 6 Des 2026
+00:00 +24: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: Model Gemini — regresi deprecation override model tetap mengirim nama yang diminta pemanggil
+00:00 +25: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest — serialisasi JSON contents + role + parts
+00:00 +26: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest — serialisasi JSON systemInstruction tanpa role
+00:00 +27: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest — serialisasi JSON generationConfig hanya memuat field yang diisi
+00:00 +28: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/ai/ai_service_test.dart: AiRequest — serialisasi JSON inlineData untuk gambar
+00:00 +29: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: tanpa API key → tampil ajakan membuka Pengaturan
+00:02 +30: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +31: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +32: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +33: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +34: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +35: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +36: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +37: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +38: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +39: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +40: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +41: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +42: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +43: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +44: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +45: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: API key ada, chat kosong → empty state + input
+00:02 +46: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_test.dart: ChatNotifier.sendMessage + fallback AiException: bubble loading dibuang, error ramah tampil
+00:02 +47: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_test.dart: ChatNotifier.sendMessage + fallback error tak terduga tidak membocorkan detail internal
+00:02 +48: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +49: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +50: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +51: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +52: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +53: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +54: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:02 +55: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: kirim pesan → bubble user + jawaban AI
+00:03 +56: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: gagal kirim → pesan error tampil
+00:03 +57: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: tombol "Coba lagi" tampil hanya pada error
+00:03 +58: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: fallback: retry tidak menduplikasi bubble user
+00:03 +59: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_notifier_test.dart: addNote menyimpan catatan lalu menyegarkan daftar
+00:04 +60: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +61: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +62: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +63: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +64: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +65: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:04 +66: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/chat/chat_page_test.dart: retry pulih saat AI normal
+00:06 +67: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/get_notes_test.dart: GetNotes (domain use case) meneruskan daftar dari repository
+00:06 +68: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/get_notes_test.dart: GetNotes (domain use case) meneruskan failure tanpa melempar exception
+00:06 +69: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/format_test.dart: formatNoteTime (core) memformat tanggal gaya Indonesia
+00:06 +70: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/format_test.dart: formatNoteTime (core) memformat bulan Januari dan Desember
+00:06 +71: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/format_test.dart: formatNoteTime (core) menambahkan zero padding untuk jam/menit < 10
+00:06 +72: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: empty state tampil saat belum ada catatan
+00:08 +73: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +74: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +75: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +76: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +77: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +78: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +79: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +80: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +81: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +82: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +83: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +84: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:08 +85: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:09 +86: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: daftar merender judul catatan yang tersimpan
+00:09 +87: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/features/notes/notes_page_test.dart: judul spasi ditolak: pesan error, dialog terbuka, tidak menyimpan
+00:10 +88: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:11 +89: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:11 +90: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:11 +91: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:12 +92: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:12 +93: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:12 +94: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:12 +95: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:14 +96: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:14 +97: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:14 +98: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:14 +99: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:14 +100: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/controller_leak_test.dart: dialog tambah catatan tidak meninggalkan TextEditingController
+00:16 +101: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/rebuild_probe_test.dart: SettingsPage tidak rebuild saat cache posts berubah
+00:16 +102: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/performance/rebuild_probe_test.dart: SettingsPage tidak rebuild saat cache posts berubah
+00:16 +103: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:17 +104: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:17 +105: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:17 +106: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:17 +107: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:18 +108: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: daftar catatan dengan badge dirty
+00:19 +109: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+00:20 +110: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+00:20 +111: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+00:21 +112: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+00:21 +113: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: menyimpan catatan mengirim tepat satu event note_saved
+00:21 +114: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: halaman detail catatan
+00:21 +115: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: judul dan isi catatan TIDAK ikut terkirim ke telemetry
+00:22 +116: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: antrean sync saat offline
+00:22 +117: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/telemetry/telemetry_test.dart: penyimpanan gagal tidak menghasilkan event apa pun
+00:22 +118: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:22 +119: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:22 +120: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:22 +121: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:22 +122: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema terang
+00:22 +123: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan tema gelap + offline
+00:23 +124: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian dengan hasil
+00:23 +125: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian kosong (empty state)
+00:24 +126: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pencarian query kosong (semua catatan)
+00:24 +127: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI empty state
+00:24 +128: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI dengan percakapan
+00:25 +129: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: chat AI tanpa API key
+00:25 +130: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: screenshot: pengaturan bagian API key AI
+00:25 +131: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/screenshot_test.dart: (tearDownAll)
+00:26 +131: All tests passed!

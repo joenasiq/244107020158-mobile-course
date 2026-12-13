@@ -1,0 +1,6 @@
+# Gate: flutter analyze --fatal-infos
+# Dijalankan ulang setelah tool/probes/red_baseline_test.dart ditambahkan,
+# sehingga berkas probe ikut dianalisis.
+Analyzing week5_offline_notes...                                
+No issues found! (ran in 109.9s)
+# exit=0

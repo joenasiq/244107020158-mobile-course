@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aturan ekstraksi data Android 12+ (API 31+).
+
+  Dipakai bersama `android:allowBackup="false"` sebagai lapisan kedua:
+  kalau suatu saat allowBackup diubah, aturan ini tetap mengecualikan
+  seluruh domain data aplikasi dari cloud backup dan dari transfer
+  perangkat (device-to-device).
+
+  Yang dilindungi:
+  - database/  -> SQLite catatan pengguna (notes.db)
+  - sharedpref/ -> preferensi + nilai secure storage yang tersimpan
+  - file/      -> berkas internal aplikasi
+  - root/external -> sisa lain di direktori aplikasi
+
+  Rujukan: https://developer.android.com/identity/data/autobackup
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="file" />
+        <exclude domain="external" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" />
+        <exclude domain="database" />
+        <exclude domain="sharedpref" />
+        <exclude domain="file" />
+        <exclude domain="external" />
+    </device-transfer>
+</data-extraction-rules>

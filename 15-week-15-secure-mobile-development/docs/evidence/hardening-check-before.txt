@@ -1,0 +1,10 @@
+[PASS] A7: android:debuggable tidak diset true
+[PASS] A8: android:requestLegacyExternalStorage tidak dipakai
+[FAIL] A1: android:allowBackup harus "false" (sekarang: None)
+[FAIL] A2: android:fullBackupContent harus "false" (sekarang: None)
+[FAIL] A3: android:dataExtractionRules belum diset
+[FAIL] A4: android:usesCleartextTraffic harus "false" (sekarang: None)
+[FAIL] A5: android:networkSecurityConfig belum diset
+[FAIL] A6: permission berikut belum dihapus dengan tools:node="remove": com.google.android.gms.permission.AD_ID, android.permission.ACCESS_ADSERVICES_ATTRIBUTION, android.permission.ACCESS_ADSERVICES_AD_ID, android.permission.ACCESS_ADSERVICES_TOPICS
+
+Ringkasan: 2 lolos, 6 gagal (manifest: android\app\src\main\AndroidManifest.xml)

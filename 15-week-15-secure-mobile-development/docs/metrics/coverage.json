@@ -1,0 +1,221 @@
+{
+  "generated_by": "tool/coverage_summary.dart",
+  "source": "coverage/lcov.info",
+  "total": {
+    "lines_found": 1097,
+    "lines_hit": 815,
+    "percent": 74.29
+  },
+  "files": [
+    {
+      "file": "lib/features/notes/data/db.dart",
+      "lines_found": 7,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/features/notes/data/repositories/note_repository_impl.dart",
+      "lines_found": 34,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/features/posts/data/dio_client.dart",
+      "lines_found": 5,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/features/posts/data/models/post_model.dart",
+      "lines_found": 8,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/features/posts/data/repositories/post_repository_impl.dart",
+      "lines_found": 36,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/features/settings/data/repositories/prefs_repository_impl.dart",
+      "lines_found": 12,
+      "lines_hit": 0,
+      "percent": 0.0
+    },
+    {
+      "file": "lib/ai/providers/ai_providers.dart",
+      "lines_found": 22,
+      "lines_hit": 2,
+      "percent": 9.09
+    },
+    {
+      "file": "lib/ai/storage/api_key_store.dart",
+      "lines_found": 7,
+      "lines_hit": 1,
+      "percent": 14.29
+    },
+    {
+      "file": "lib/features/posts/presentation/providers/posts_providers.dart",
+      "lines_found": 18,
+      "lines_hit": 5,
+      "percent": 27.78
+    },
+    {
+      "file": "lib/features/notes/presentation/providers/notes_providers.dart",
+      "lines_found": 50,
+      "lines_hit": 35,
+      "percent": 70.0
+    },
+    {
+      "file": "lib/features/notes/presentation/pages/note_detail_page.dart",
+      "lines_found": 46,
+      "lines_hit": 35,
+      "percent": 76.09
+    },
+    {
+      "file": "lib/features/settings/presentation/pages/settings_page.dart",
+      "lines_found": 137,
+      "lines_hit": 106,
+      "percent": 77.37
+    },
+    {
+      "file": "lib/ai/models/ai_request.dart",
+      "lines_found": 31,
+      "lines_hit": 24,
+      "percent": 77.42
+    },
+    {
+      "file": "lib/features/settings/presentation/providers/settings_providers.dart",
+      "lines_found": 14,
+      "lines_hit": 11,
+      "percent": 78.57
+    },
+    {
+      "file": "lib/ai/ai_service.dart",
+      "lines_found": 87,
+      "lines_hit": 70,
+      "percent": 80.46
+    },
+    {
+      "file": "lib/ai/models/ai_response.dart",
+      "lines_found": 57,
+      "lines_hit": 46,
+      "percent": 80.7
+    },
+    {
+      "file": "lib/main.dart",
+      "lines_found": 16,
+      "lines_hit": 13,
+      "percent": 81.25
+    },
+    {
+      "file": "lib/router.dart",
+      "lines_found": 32,
+      "lines_hit": 26,
+      "percent": 81.25
+    },
+    {
+      "file": "lib/features/notes/presentation/pages/notes_page.dart",
+      "lines_found": 155,
+      "lines_hit": 130,
+      "percent": 83.87
+    },
+    {
+      "file": "lib/features/chat/pages/chat_page.dart",
+      "lines_found": 62,
+      "lines_hit": 55,
+      "percent": 88.71
+    },
+    {
+      "file": "lib/features/chat/models/chat_message.dart",
+      "lines_found": 23,
+      "lines_hit": 21,
+      "percent": 91.3
+    },
+    {
+      "file": "lib/features/chat/widgets/message_bubble.dart",
+      "lines_found": 75,
+      "lines_hit": 72,
+      "percent": 96.0
+    },
+    {
+      "file": "lib/core/failures.dart",
+      "lines_found": 5,
+      "lines_hit": 5,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/core/format.dart",
+      "lines_found": 4,
+      "lines_hit": 4,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/core/note_validation.dart",
+      "lines_found": 3,
+      "lines_hit": 3,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/core/routes.dart",
+      "lines_found": 1,
+      "lines_hit": 1,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/chat/providers/chat_providers.dart",
+      "lines_found": 77,
+      "lines_hit": 77,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/data/models/note_model.dart",
+      "lines_found": 21,
+      "lines_hit": 21,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/domain/entities/note.dart",
+      "lines_found": 1,
+      "lines_hit": 1,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/domain/usecases/get_notes.dart",
+      "lines_found": 3,
+      "lines_hit": 3,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/domain/usecases/search_notes.dart",
+      "lines_found": 5,
+      "lines_hit": 5,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/domain/usecases/sync_notes.dart",
+      "lines_found": 6,
+      "lines_hit": 6,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/presentation/widgets/note_tile.dart",
+      "lines_found": 28,
+      "lines_hit": 28,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/notes/presentation/widgets/search_bar.dart",
+      "lines_found": 8,
+      "lines_hit": 8,
+      "percent": 100.0
+    },
+    {
+      "file": "lib/features/posts/domain/entities/post.dart",
+      "lines_found": 1,
+      "lines_hit": 1,
+      "percent": 100.0
+    }
+  ]
+}

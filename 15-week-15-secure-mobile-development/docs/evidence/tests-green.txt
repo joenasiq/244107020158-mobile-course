@@ -1,0 +1,28 @@
+# Bukti HIJAU: klaim keamanan yang sama, diuji terhadap kode sesudah perbaikan
+# Waktu    : 2026-12-13
+# Perintah : flutter test test/security
+# Berkas   : test/security/api_key_transport_test.dart      (SEC-001, SEC-002, MockClient)
+#            test/security/api_key_wire_test.dart           (SEC-001, server HTTP lokal sungguhan)
+#            test/security/secure_storage_config_test.dart  (SEC-003)
+#            test/security/dio_logging_test.dart            (SEC-005)
+# Exit     : 0  (17 test lolos)
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart
+00:00 +0: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-001 — transport API key API key dikirim lewat header x-goog-api-key
+00:00 +1: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-001 — transport API key API key TIDAK ada di query string maupun URL
+00:00 +2: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-001 — transport API key API key TIDAK ada di body permintaan
+00:00 +3: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-001 — transport API key OCR juga memakai header, bukan query
+00:00 +4: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-002 — pesan error tidak memantulkan isi server HTTP 400 tidak meneruskan teks server apa adanya
+00:00 +5: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-002 — pesan error tidak memantulkan isi server pesan error tidak memuat API key walau server memantulkannya
+00:00 +6: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_transport_test.dart: SEC-002 — pesan error tidak memantulkan isi server HTTP 500 tetap pesan tetap milik aplikasi
+00:01 +7: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_wire_test.dart: SEC-001 — API key pada HTTP sungguhan server menerima key di header x-goog-api-key
+00:01 +8: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_wire_test.dart: SEC-001 — API key pada HTTP sungguhan request line di socket tidak memuat key maupun ?key=
+00:01 +9: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/api_key_wire_test.dart: SEC-001 — API key pada HTTP sungguhan header lain tidak menyelipkan key
+00:01 +10: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/dio_logging_test.dart: SEC-005 — log HTTP hanya dipasang saat diminta enableLogging: false tidak memasang LogInterceptor
+00:01 +11: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/dio_logging_test.dart: SEC-005 — log HTTP hanya dipasang saat diminta enableLogging: true memasang tepat satu LogInterceptor
+00:01 +12: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/dio_logging_test.dart: SEC-005 — log HTTP hanya dipasang saat diminta default mengikuti kDebugMode
+00:01 +13: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/dio_logging_test.dart: SEC-005 — log HTTP hanya dipasang saat diminta interceptor tidak menyalakan responseBody (data server)
+00:01 +14: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/secure_storage_config_test.dart: SEC-003 — opsi Android secure storage memakai EncryptedSharedPreferences (Jetpack Security)
+00:01 +15: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/secure_storage_config_test.dart: SEC-003 — opsi Android secure storage SecureApiKeyStore benar-benar memakai opsi itu
+00:01 +16: C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/test/security/secure_storage_config_test.dart: SEC-003 — opsi Android secure storage opsi Android default plugin TIDAK dipakai lagi
+00:01 +17: All tests passed!
+

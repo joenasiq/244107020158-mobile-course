@@ -1,0 +1,35 @@
+=== APK/AAB minggu 15 (SESUDAH hardening) ===
+Waktu   : 2026-12-13 19:18:54
+Perintah: flutter build apk --release --obfuscate --split-debug-info=build/symbols
+          flutter build appbundle --release --obfuscate --split-debug-info=build/symbols
+
+### ukuran + sha256
+app-release.apk = 52041154 B  sha256=5896E10B1AFBB79B6BE3F00BDF089570B6597ABC1337D1E3EE3AF70830891666
+app-release.aab = 51827513 B  sha256=8933581EF53795DEE035D381B5CA4EE530D566CC56EF0DE373A94B67A15DA515
+
+### package
+package: name='com.example.week5_offline_notes' versionCode='15' versionName='1.3.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+
+### uses-permission (AD_ID & ADSERVICES hilang)
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE'
+uses-permission: name='com.example.week5_offline_notes.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+### atribut application (terbaca dari APK jadi)
+A: http://schemas.android.com/apk/res/android:allowBackup(0x01010280)=false
+A: http://schemas.android.com/apk/res/android:extractNativeLibs(0x010104ea)=false
+A: http://schemas.android.com/apk/res/android:fullBackupContent(0x010104eb)=false
+A: http://schemas.android.com/apk/res/android:usesCleartextTraffic(0x010104ec)=false
+A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f110001
+A: http://schemas.android.com/apk/res/android:dataExtractionRules(0x0101063e)=@0x7f110000
+
+### signing (kunci sama dengan minggu 14: kelanjutan kunci aplikasi)
+Signer #1 certificate DN: CN=Week14 Beta, OU=Pemrograman Mobile, O=Polinema, L=Malang, ST=Jawa Timur, C=ID
+Signer #1 certificate SHA-256 digest: 8ba3835ac31e7410a1d593620c2c844d242c8458634dfe65a02a53b2d0c63b70
+
+### simbol obfuscation (untuk symbolicasi stack trace produksi)
+app.android-arm.symbols 2567516 B sha256=E9641CB13A3F5D907B6A9E377A7EF22803A304EF5D25B1FA8272AC4B8D77FA8F
+app.android-arm64.symbols 2994248 B sha256=671EA9997FCEC05080D1CAD0C237679CEF7D5340FF570AA5E1CFA9B4553366DA
+app.android-x64.symbols 2995304 B sha256=21D06274101D6682AD541847582CB3A906727E51C5E5C29C695112E70BF1C3A2

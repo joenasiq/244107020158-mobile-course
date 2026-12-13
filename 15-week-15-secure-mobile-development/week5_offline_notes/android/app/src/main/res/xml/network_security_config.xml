@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network security config (M5: Insecure Communication).
+
+  Dua keputusan yang diambil di sini:
+
+  1. `cleartextTrafficPermitted="false"` di base-config: seluruh trafik
+     harus TLS, di semua build. Ini berlaku untuk domain apa pun, jadi
+     panggilan ke jsonplaceholder.typicode.com maupun Gemini tidak bisa
+     turun ke HTTP tanpa mengubah berkas ini.
+
+  2. `trust-anchors` HANYA `system`. Tidak ada `debug-overrides` yang
+     menambahkan CA pengguna. Konsekuensinya: memasang proxy
+     (mitmproxy/Charles) untuk membaca trafik aplikasi ini TIDAK bisa
+     dilakukan lewat CA pengguna, bahkan pada build debug. Itu disengaja —
+     memudahkan debugging HTTPS berarti memudahkan MITM.
+
+  Certificate pinning sengaja TIDAK dipakai: kedua endpoint adalah domain
+  pihak ketiga yang sertifikatnya dirotasi tanpa kendali kita, dan codelab
+  minggu 15 secara eksplisit memperingatkan pinning tanpa rencana rotasi
+  (pengguna bisa kehilangan akses total). Keputusan ini dicatat sebagai
+  risiko yang diterima di docs/risk-register.md.
+
+  Rujukan: https://developer.android.com/privacy-and-security/security-config
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,115 @@
+=== SEC-005: log HTTP di perangkat — hipotesis, eksperimen, koreksi ===
+Waktu        : 2026-12-13 20:26 (rilis) dan 20:35 (debug)
+Perangkat    : emulator-5554 (Pixel_7, Android 13 / API 33)
+Harness      : tool/probes/logging_probe.dart
+               flutter build apk --release -t tool/probes/logging_probe.dart
+               flutter build apk --debug   -t tool/probes/logging_probe.dart
+
+Dokumen ini sengaja memuat HIPOTESIS YANG GAGAL. Audit awal minggu 15
+mengira `LogInterceptor(requestBody: true)` di `dio_client.dart` menulis
+isi permintaan ke logcat pada build RILIS. Eksperimen di bawah menunjukkan
+dugaan itu SALAH, dan bagian akhir menjelaskan temuan yang sebenarnya.
+Angka dan potongan log di bawah adalah keluaran nyata, bukan rekonstruksi.
+
+### Rancangan eksperimen
+Satu APK, empat jalur, endpoint sama, penanda berbeda di query string:
+
+  A  createDio()                    jalur PRODUKSI (default -> kDebugMode)
+  B  createDio(enableLogging: true) interceptor dipaksa, logPrint BAWAAN dio
+  C  LogInterceptor tanpa syarat    kode minggu 14, logPrint BAWAAN dio
+  D  LogInterceptor + logPrint      logPrint diganti fungsi tanpa `assert`
+
+Dua penanda langsung (`print` dan `debugPrint`) dicetak lebih dulu sebagai
+KONTROL ALAT: kalau penanda itu tidak muncul, berarti logcat tidak
+menangkap apa pun dan hasil "0" tidak bisa disimpulkan apa-apa.
+
+### Hasil 1 — build RILIS
+$ adb install app-release.apk
+$ adb logcat -c
+$ adb shell am start -n com.example.week5_offline_notes/.MainActivity
+$ adb logcat -d | findstr ...
+
+Kontrol alat:
+  W15-PRINT-marker      = 1   (print polos TERTANGKAP)
+  W15-DEBUGPRINT-marker = 1   (debugPrint TERTANGKAP)
+
+Jalur probe:
+  A-default             = 0
+  B-forced              = 0
+  C-legacy              = 0
+  D-explicit-logPrint   = 2
+  '*** Request ***'     = 1   (hanya dari D)
+
+Artinya: logcat pada build rilis memang merekam output aplikasi, tetapi
+A, B, dan C tidak menulis apa pun. Hanya D yang menulis.
+
+### Mengapa — bukan dugaan, dibaca dari sumber
+dio 5.11.1 (versi yang terpasang, lihat pubspec.lock), file
+lib/src/interceptors/log.dart:
+
+  baris 32 :  this.logPrint = _debugPrint,
+  baris 180:  void _debugPrint(Object? object) {
+                assert(() {
+                  print(object);
+                  return true;
+                }());
+              }
+
+`print` dibungkus `assert`. Pada build rilis, blok `assert` dibuang oleh
+kompilator, sehingga `logPrint` bawaan dio menjadi fungsi kosong. Itu
+sebabnya B dan C bisu. D membuktikan mekanismenya: satu-satunya perbedaan
+antara C dan D adalah `logPrint`, dan begitu `assert` tidak dipakai, log
+muncul.
+
+Kesimpulan 1: pada build RILIS, kode minggu 14 TIDAK membocorkan isi
+permintaan ke logcat. Klaim sebaliknya tidak boleh dipakai.
+
+### Hasil 2 — build DEBUG (APK yang sama, mode debug)
+$ adb install app-debug.apk
+$ adb logcat -c ; am start ; logcat -d
+
+  A-default             = 2
+  B-forced              = 2
+  C-legacy              = 2
+  D-explicit-logPrint   = 2
+  '*** Request ***'     = 4   (A, B, C, D semuanya menulis)
+
+Potongan logcat nyata (build debug):
+  12-13 20:35:54.115 I flutter : *** Request ***
+  12-13 20:35:54.121 I flutter : uri: https://jsonplaceholder.typicode.com/posts?probe=A-default
+  12-13 20:35:54.128 I flutter : headers:
+  12-13 20:35:58.813 I flutter : *** Response ***
+  12-13 20:35:58.821 I flutter : uri: https://jsonplaceholder.typicode.com/posts?probe=A-default
+  12-13 20:35:58.869 I flutter : *** Request ***
+  12-13 20:35:58.869 I flutter : uri: https://jsonplaceholder.typicode.com/posts?probe=B-forced
+  12-13 20:36:00.406 I flutter : *** Request ***
+  12-13 20:36:00.406 I flutter : uri: https://jsonplaceholder.typicode.com/posts?probe=C-legacy
+
+Perhatikan A-default: itu jalur PRODUKSI `createDio()` tanpa argumen. Pada
+build debug ia mencetak URL lengkap, header, dan body permintaan.
+
+### Temuan yang sebenarnya (menggantikan dugaan awal)
+1. `LogInterceptor` dipasang TANPA SYARAT di semua build. Pada build
+   debug/profile — yaitu build yang dipegang penguji dan dipakai saat
+   demo — ia menulis URL (termasuk query string), header, dan body
+   permintaan ke logcat. Itu kebocoran nyata dan terbukti di Hasil 2.
+2. Pada build rilis kebocoran itu tidak terjadi, tetapi BUKAN karena ada
+   kontrol di aplikasi ini. Penyebabnya properti internal dio
+   (`assert`), yang bisa hilang karena: pembaruan versi dio, penambahan
+   `logPrint` sendiri, atau pemakaian `debugPrint` langsung. Kontrol D
+   menunjukkan bahwa satu argumen tambahan sudah cukup untuk membocorkan.
+3. Jadi perbaikan yang benar tetap sama — jangan pasang interceptor di
+   luar build debug — tetapi ALASANNYA harus dinyatakan dengan tepat:
+   mengurangi permukaan bocor pada build debug/profile dan menghapus
+   ketergantungan pada detail implementasi pustaka, bukan "menutup
+   kebocoran rilis".
+
+### Batas pembuktian
+- Yang diuji adalah APK harness, bukan APK aplikasi penuh. Bedanya hanya
+  entry point (`lib/main.dart` vs `tool/probes/logging_probe.dart`);
+  `createDio` yang dipanggil adalah kode produksi yang sama.
+- Build rilis untuk harness ini dibuat TANPA `--obfuscate` agar pesan
+  error tetap terbaca. APK rilis aplikasi (dengan obfuscation) diuji
+  terpisah di device-after.txt.
+- Hasil "0" pada A/B/C rilis hanya sah karena kontrol alat (print dan
+  debugPrint) menghasilkan 1. Tanpa itu, hasilnya tidak boleh disimpulkan.

@@ -1,0 +1,66 @@
+# Bukti MERAH: klaim keamanan diuji terhadap REKONSTRUKSI kode minggu 14
+# Waktu    : 2026-12-13
+# Perintah : flutter test tool/probes/red_baseline_test.dart
+# Hasil    : 4 test GAGAL (yang diharapkan), 0 lolos, exit=1
+#
+# Berkas ini berada di tool/probes/ (bukan test/) karena ia memang harus
+# gagal; kalau ada di test/, gate flutter test akan selalu merah.
+#
+# Yang direkonstruksi (dari salinan minggu 14, 0 beda hash):
+#   - URL ...:generateContent?key=<API_KEY>              (SEC-001)
+#   - _messageForStatus yang memakai error.message       (SEC-002)
+#   - const FlutterSecureStorage() tanpa AndroidOptions  (SEC-003)
+#   - createDio() dengan LogInterceptor tanpa syarat     (SEC-005)
+#
+# Setiap kegagalan di bawah menunjukkan perilaku lama yang sebenarnya,
+# bukan error kompilasi.
+00:00 +0: loading C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/tool/probes/red_baseline_test.dart
+00:00 +0: MERAH — kode minggu 14 melanggar klaim keamanan SEC-001: URL lama memuat API key di query string
+00:00 +0 -1: MERAH — kode minggu 14 melanggar klaim keamanan SEC-001: URL lama memuat API key di query string [E]
+  Expected: not contains 'DUMMY-KEY-RED-0123456789'
+    Actual: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=DUMMY-KEY-RED-0123456789'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  tool\probes\red_baseline_test.dart 55:7             main.<fn>.<fn>
+  
+00:00 +0 -1: MERAH — kode minggu 14 melanggar klaim keamanan SEC-002: pesan error lama memantulkan teks server
+00:00 +0 -2: MERAH — kode minggu 14 melanggar klaim keamanan SEC-002: pesan error lama memantulkan teks server [E]
+  Expected: not contains 'API key not valid'
+    Actual: 'API key not valid. Please pass a valid key.'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  tool\probes\red_baseline_test.dart 70:7             main.<fn>.<fn>
+  
+00:00 +0 -2: MERAH — kode minggu 14 melanggar klaim keamanan SEC-003: opsi storage default plugin bukan EncryptedSharedPreferences
+00:00 +0 -3: MERAH — kode minggu 14 melanggar klaim keamanan SEC-003: opsi storage default plugin bukan EncryptedSharedPreferences [E]
+  Expected: 'true'
+    Actual: 'false'
+     Which: is different.
+            Expected: true
+              Actual: false
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  tool\probes\red_baseline_test.dart 75:7             main.<fn>.<fn>
+  
+00:00 +0 -3: MERAH — kode minggu 14 melanggar klaim keamanan SEC-005: interceptor log terpasang tanpa syarat
+00:00 +0 -4: MERAH — kode minggu 14 melanggar klaim keamanan SEC-005: interceptor log terpasang tanpa syarat [E]
+  Expected: empty
+    Actual: WhereTypeIterable<LogInterceptor>:[Instance of 'LogInterceptor']
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  tool\probes\red_baseline_test.dart 87:7             main.<fn>.<fn>
+  
+00:00 +0 -4: Some tests failed.
+
+Failing tests:
+  C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/tool/probes/red_baseline_test.dart: MERAH — kode minggu 14 melanggar klaim keamanan SEC-001: URL lama memuat API key di query string
+  C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/tool/probes/red_baseline_test.dart: MERAH — kode minggu 14 melanggar klaim keamanan SEC-002: pesan error lama memantulkan teks server
+  C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/tool/probes/red_baseline_test.dart: MERAH — kode minggu 14 melanggar klaim keamanan SEC-003: opsi storage default plugin bukan EncryptedSharedPreferences
+  C:/Users/H P/mycodegue/S5/PemMob/15-week-15-secure-mobile-development/week5_offline_notes/tool/probes/red_baseline_test.dart: MERAH — kode minggu 14 melanggar klaim keamanan SEC-005: interceptor log terpasang tanpa syarat
+

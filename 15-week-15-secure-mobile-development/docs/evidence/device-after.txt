@@ -1,0 +1,133 @@
+=== Verifikasi build RILIS di perangkat — SESUDAH hardening ===
+Waktu     : 2026-12-13 21:17–21:22
+Perangkat : emulator-5554 (Pixel_7, Android 13 / API 33, google_apis_playstore)
+APK       : w15-artifacts/w15-release.apk
+            sha256 5896E10B1AFBB79B6BE3F00BDF089570B6597ABC1337D1E3EE3AF70830891666
+            52.041.154 B, versionCode 15, versionName 1.3.0
+            dibangun: flutter build apk --release --obfuscate
+                      --split-debug-info=build/symbols
+Signing   : CN=Week14 Beta (SHA-256 8ba3835a...), kunci yang sama dengan minggu 14
+
+Semua yang di bawah adalah keluaran nyata dari perangkat. Tidak ada
+tangkapan layar yang diklaim terverifikasi secara visual tanpa bukti
+artefak: setiap screenshot dicatat dimensi, ukuran, dan SHA-256-nya di
+docs/screenshots-manifest.txt.
+
+### 1. Pemasangan dan pembukaan
+$ adb install w15-release.apk
+Success
+$ adb shell am start -n com.example.week5_offline_notes/.MainActivity
+$ adb shell dumpsys window | findstr mCurrentFocus
+mCurrentFocus=Window{21aed7e u0 com.example.week5_offline_notes/...MainActivity}
+(screenshot: screenshots/device-after-home.png)
+
+### 2. Flag paket — perbedaan yang bisa dibuktikan
+$ adb shell dumpsys package com.example.week5_offline_notes | findstr pkgFlags
+
+  minggu 14 (1.2.0): pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+  minggu 15 (1.3.0): pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+
+`ALLOW_BACKUP` HILANG pada build minggu 15. Ini bukan pembacaan manifest,
+melainkan flag yang dihitung sistem dari atribut yang benar-benar
+terpasang.
+
+$ adb shell dumpsys package ... | findstr targetSdk
+versionCode=15 minSdk=24 targetSdk=36
+
+### 3. `adb backup` — percobaan nyata, bukan asumsi
+$ adb backup -f w14-backup.ab -noapk com.example.week5_offline_notes   (build 1.2.0)
+WARNING: adb backup is deprecated and may be removed in a future release
+Now unlock your device and confirm the backup operation...
+backup file = 0 B
+
+$ adb backup -f w15-backup.ab -noapk com.example.week5_offline_notes   (build 1.3.0)
+WARNING: adb backup is deprecated and may be removed in a future release
+Now unlock your device and confirm the backup operation...
+backup file = 0 B
+
+Batas pembuktian yang harus dinyatakan: kedua berkas 0 byte karena
+perintah ini menunggu konfirmasi di layar perangkat ("unlock your device
+and confirm"), dan sesi ini tidak mengklik dialog tersebut. Jadi
+perbandingan yang SAH adalah flag `ALLOW_BACKUP` di atas (hilang pada
+1.3.0), bukan ukuran berkas backup. Ukuran 0 B tidak dipakai sebagai bukti.
+
+### 4. `run-as` ditolak pada build rilis
+$ adb shell run-as com.example.week5_offline_notes ls
+run-as: package not debuggable: com.example.week5_offline_notes
+
+Konsekuensinya: data dir build rilis tidak bisa dibaca lewat adb pada
+perangkat non-root, dan `android:debuggable` tidak aktif. Ini juga alasan
+verifikasi isi `shared_prefs` memakai harness debug
+(device-secure-storage-{before,after}.txt), bukan build rilis.
+
+### 5. Tidak ada log HTTP pada build rilis
+$ adb logcat -c
+$ adb shell am start -n com.example.week5_offline_notes/.MainActivity
+$ adb logcat -d | findstr /c:"***" /c:"jsonplaceholder" /c:"generativelanguage"
+
+  ***                 = 0
+  jsonplaceholder     = 0
+  generativelanguage  = 0
+
+$ adb logcat -d -s flutter:*
+  I flutter : [IMPORTANT:...] Using the Impeller rendering backend (OpenGLES).
+  I flutter : Firebase tidak tersedia; telemetry dimatikan (hca).
+
+Dua baris itu adalah SATU-SATUNYA keluaran aplikasi. Perhatikan baris
+kedua: pesan Firebase sekarang hanya memuat JENIS error yang sudah
+di-obfuscate (`hca`), bukan pesan lengkap beserta stack trace seperti pada
+build minggu 14. Itu efek perubahan di `lib/main.dart` (hanya
+`error.runtimeType` yang dicetak).
+
+Kontrol positif untuk "0" di atas ada di device-logging-probe.txt: pada
+APK yang sama-sama dibangun `--release`, `print` dan `debugPrint` polos
+TERTANGKAP (1 kemunculan masing-masing), dan `LogInterceptor` dengan
+`logPrint` eksplisit mencetak `*** Request ***`. Jadi logcat memang
+merekam; jalur produksi yang memang tidak menulis.
+
+### 6. Alur aplikasi dijalankan (bukan hanya dibuka)
+a) Tambah catatan: "Catatan uji minggu15" / "Isi rahasia untuk
+   verifikasi penyimpanan."
+   -> daftar menampilkan catatan, banner "1 catatan belum tersinkron".
+   (screenshots/device-after-note-dialog.png, device-after-note-saved.png)
+
+b) Pengaturan: simpan API key dummy `DUMMYKEY-RELEASE-0123456789`.
+   -> field berubah menjadi "API key sudah tersimpan", tombol "Hapus"
+      muncul. Artinya jalur tulis + baca secure storage hidup pada build
+      rilis.
+   (screenshots/device-after-api-key-saved.png, device-after-settings.png)
+
+   $ adb logcat -d | findstr /c:"DUMMYKEY" /c:"x-goog-api-key"
+     DUMMYKEY = 0
+     x-goog-api-key = 0
+   API key yang diketik pengguna tidak muncul di logcat.
+
+c) Chat AI dengan API key dummy -> server menolak (HTTP 400).
+   Yang tampil di layar:
+     "Permintaan AI tidak valid. Periksa model dan coba lagi."
+   BUKAN pesan dari Google. Dengan key dummy, respons Gemini yang
+   sebenarnya berbunyi "API key not valid. Please pass a valid key."
+   Pesan itu TIDAK muncul di UI.
+   (screenshots/device-after-ai-error-sanitized.png)
+
+   Ini bukti dinamis SEC-002: sanitasi pesan error bekerja pada build
+   rilis yang di-obfuscate, bukan hanya di unit test.
+
+   $ adb logcat -d | findstr /c:"generativelanguage" /c:"x-goog-api-key"
+     generativelanguage = 0
+     x-goog-api-key     = 0
+   Permintaan benar-benar keluar (server menjawab 400), tetapi URL dan
+   header tidak tercatat di logcat.
+
+### 7. Yang TIDAK bisa dibuktikan di sesi ini
+- Isi `res/xml` di dalam APK diverifikasi lewat `aapt2 dump xmltree`
+  (static-after.txt), bukan lewat perilaku runtime. Tidak ada uji yang
+  memasang proxy MITM untuk membuktikan penolakan CA pengguna secara
+  langsung; yang ada adalah konfigurasi yang terbaca dari APK jadi.
+- Migrasi API key dari format lama ke EncryptedSharedPreferences tidak
+  diuji (butuh pemasangan berurutan 1.2.0 -> 1.3.0 dengan data yang sama;
+  pemasangan di sesi ini selalu didahului uninstall).
+- `adb backup` tidak dikonfirmasi di layar, jadi hanya flag paket yang
+  dipakai sebagai bukti (lihat bagian 3).
+- Tidak ada API key Gemini yang sah, jadi jalur sukses (HTTP 200) tidak
+  diuji di perangkat. Jalur sukses diuji di unit test dengan server lokal.

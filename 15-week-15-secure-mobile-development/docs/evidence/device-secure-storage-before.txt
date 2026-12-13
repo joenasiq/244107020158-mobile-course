@@ -1,0 +1,107 @@
+=== Penyimpanan API key di perangkat — SEBELUM perbaikan (kontrol negatif) ===
+Waktu        : 2026-12-13 20:17
+Perangkat    : emulator-5554 (Pixel_7, Android 13 / API 33, google_apis_playstore)
+Build        : debug, entry point tool/probes/legacy_secure_storage_probe.dart
+               flutter build apk --debug -t tool/probes/legacy_secure_storage_probe.dart
+
+### Kenapa harness, bukan integration test
+`flutter test integration_test/...` memasang aplikasi, menjalankan test, lalu
+MENGHAPUS aplikasi. Berkas shared_prefs jadi tidak bisa diperiksa dari shell
+setelah test selesai. Karena itu verifikasi isi penyimpanan memakai harness
+yang menulis nilai lalu tetap terpasang.
+
+Harness ini BUKAN aplikasi rilis dan tidak diimpor lib/main.dart.
+
+### Kenapa ada "kontrol negatif" terpisah
+Harness ini meniru kode minggu 14 apa adanya:
+    const FlutterSecureStorage()          // tanpa AndroidOptions
+Nilai dummy, kunci, dan kontrol positif SharedPreferences-nya SAMA PERSIS
+dengan harness produksi (tool/probes/secure_storage_probe.dart). Jadi
+perbedaan isi berkas di antara keduanya hanya bisa berasal dari satu
+variabel: opsi `encryptedSharedPreferences`.
+
+Nilai dummy    : DUMMYKEY-BUKAN-RAHASIA-0123456789
+Kunci produksi : ai_api_key
+
+### Langkah
+$ adb uninstall com.example.week5_offline_notes
+$ adb install build/app/outputs/flutter-apk/app-debug.apk
+$ adb shell am start -n com.example.week5_offline_notes/.MainActivity
+  (harness menulis nilai, lalu menampilkan status)
+  Tampilan: "Legacy storage: tulis + baca kembali OK (nilai dummy)"
+  (screenshot: screenshots/device-probe-legacy.png)
+
+$ adb shell run-as com.example.week5_offline_notes ls -la \
+      /data/data/com.example.week5_offline_notes/shared_prefs
+
+total 48
+drwxrwx--x 2 u0_a192 u0_a192 4096 2026-12-13 20:17 .
+drwx------ 7 u0_a192 u0_a192 4096 2026-12-13 20:17 ..
+-rw-rw---- 1 u0_a192 u0_a192  533 2026-12-13 20:17 FlutterSecureKeyStorage.xml
+-rw-rw---- 1 u0_a192 u0_a192  267 2026-12-13 20:17 FlutterSecureStorage.xml
+-rw-rw---- 1 u0_a192 u0_a192  164 2026-12-13 20:17 FlutterSharedPreferences.xml
+-rw-rw---- 1 u0_a192 u0_a192  674 2026-12-13 20:17 com.google.android.gms.measurement.prefs.xml
+
+$ adb shell run-as com.example.week5_offline_notes cat \
+      /data/data/com.example.week5_offline_notes/shared_prefs/FlutterSecureStorage.xml
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIHNlY3VyZSBzdG9yYWdlCg_ai_api_key">CenF6KT2A/n0/5Rdwqx7ZtHt+thuDEk9m2lEb1I8U0VyeHb6/PMJWtidkpQBMPfd/7k+oelsT0Lz&#10;ZBzUL26zUw==&#10;    </string>
+</map>
+
+### Pembacaan hasil — apa yang benar-benar terbukti
+1. Nilai (value) TIDAK terbaca sebagai teks biasa. Ini penting dan harus
+   dinyatakan apa adanya: bahkan pada jalur lama, `flutter_secure_storage`
+   sudah mengenkripsi nilainya. Jadi klaim "sebelum perbaikan API key
+   tersimpan sebagai plaintext" adalah SALAH dan tidak dipakai di laporan.
+
+2. NAMA KUNCI terbaca. Base64 pada nama elemen XML adalah base64 dari
+   teks yang bisa dipulihkan: prefix "This is the prefix for a secure
+   storage\n" diikuti "ai_api_key". Artinya penyerang yang bisa membaca
+   berkas ini tahu aplikasi menyimpan sebuah API key, dan tahu nama
+   kuncinya. Nama kunci pada jalur baru dienkripsi (lihat after).
+
+3. Algoritma jalur lama (dari sumber plugin 9.2.4, bukan dugaan):
+     kunci  : RSA/ECB/PKCS1Padding   (membungkus kunci AES)
+     nilai  : AES/CBC/PKCS7Padding   (TANPA autentikasi)
+   CBC tanpa MAC berarti integritas ciphertext tidak terjaga; padding
+   PKCS#1 v1.5 punya riwayat serangan (Bleichenbacher). Tidak ada bukti
+   exploit di sini — yang dilaporkan adalah properti algoritma, bukan
+   keberhasilan serangan.
+
+### Kontrol positif (penting: mencegah "0 hasil" palsu)
+Nilai dummy yang SAMA ditulis ke SharedPreferences biasa dan TERBACA:
+
+$ adb shell run-as com.example.week5_offline_notes cat \
+      /data/data/com.example.week5_offline_notes/shared_prefs/FlutterSharedPreferences.xml
+
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.probe.plaintext_control">DUMMYKEY-BUKAN-RAHASIA-0123456789</string>
+</map>
+
+Jadi `cat` dan `grep` memang melihat isi berkas dengan benar; "tidak
+ditemukan di FlutterSecureStorage.xml" bukan kegagalan alat.
+
+$ adb shell "run-as com.example.week5_offline_notes \
+      grep -rl 'DUMMYKEY-BUKAN-RAHASIA-0123456789' \
+      /data/data/com.example.week5_offline_notes"
+
+/data/data/com.example.week5_offline_notes/app_flutter/flutter_assets/kernel_blob.bin
+/data/data/com.example.week5_offline_notes/shared_prefs/FlutterSharedPreferences.xml
+
+### Catatan jujur tentang hasil grep di atas
+Nilai dummy muncul di `kernel_blob.bin` KARENA ini build DEBUG: Flutter
+menyertakan kernel Dart (berisi string literal harness) di aset. Itu bukan
+kebocoran penyimpanan, dan tidak berlaku pada build release (AOT, tanpa
+kernel_blob). Konsekuensinya: build debug yang dibagikan ke orang lain
+membocorkan isi kode; build rilis minggu 15 di-obfuscate dan tidak memuat
+kernel. Batas ini dicatat di docs/security-review.md.
+
+### Yang TIDAK bisa dibuktikan di sesi ini
+- Isi data dir build RELEASE tidak bisa dibaca: image emulator adalah
+  `google_apis_playstore` (ro.build.type=user), sehingga `adb root` ditolak
+  ("adbd cannot run as root in production builds") dan `run-as` ditolak
+  ("package not debuggable"). Verifikasi release karena itu memakai
+  `dumpsys package` (flag) + `aapt2` (isi APK), bukan pembacaan berkas.

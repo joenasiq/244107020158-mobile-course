@@ -1,0 +1,5 @@
+# Gate: dart format --output=none --set-exit-if-changed .
+# Dijalankan ulang setelah tool/probes/red_baseline_test.dart ditambahkan,
+# sehingga jumlah berkas (70) mencerminkan pohon kerja yang sebenarnya.
+Formatted 70 files (0 changed) in 0.58 seconds.
+# exit=0

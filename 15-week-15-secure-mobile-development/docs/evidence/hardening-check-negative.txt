@@ -1,0 +1,10 @@
+[PASS] A2: android:fullBackupContent="false"
+[PASS] A3: @xml/data_extraction_rules mengecualikan cloud-backup & transfer
+[PASS] A7: android:debuggable tidak diset true
+[PASS] A8: android:requestLegacyExternalStorage tidak dipakai
+[FAIL] A1: android:allowBackup harus "false" (sekarang: 'true')
+[FAIL] A4: android:usesCleartextTraffic harus "false" (sekarang: 'true')
+[FAIL] A5: trust-anchors memuat CA pengguna (membuka MITM)
+[FAIL] A6: permission berikut belum dihapus dengan tools:node="remove": com.google.android.gms.permission.AD_ID
+
+Ringkasan: 4 lolos, 4 gagal (manifest: build\hardening-negative-control\AndroidManifest.xml)

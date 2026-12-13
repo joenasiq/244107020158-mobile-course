@@ -1,0 +1,10 @@
+[PASS] A1: android:allowBackup="false"
+[PASS] A2: android:fullBackupContent="false"
+[PASS] A3: @xml/data_extraction_rules mengecualikan cloud-backup & transfer
+[PASS] A4: android:usesCleartextTraffic="false"
+[PASS] A5: @xml/network_security_config: cleartext ditolak, hanya CA sistem
+[PASS] A6: 4 permission iklan dihapus
+[PASS] A7: android:debuggable tidak diset true
+[PASS] A8: android:requestLegacyExternalStorage tidak dipakai
+
+Ringkasan: 8 lolos, 0 gagal (manifest: android\app\src\main\AndroidManifest.xml)
